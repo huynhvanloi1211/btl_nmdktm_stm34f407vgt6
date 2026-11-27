@@ -624,16 +624,6 @@
               <FilePath>.\bsp.h</FilePath>
             </File>
             <File>
-              <FileName>data_logger.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\data_logger.h</FilePath>
-            </File>
-            <File>
-              <FileName>delay.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\delay.h</FilePath>
-            </File>
-            <File>
               <FileName>encoder.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\encoder.h</FilePath>
@@ -654,19 +644,24 @@
               <FilePath>.\motor2.h</FilePath>
             </File>
             <File>
-              <FileName>pid.h</FileName>
+              <FileName>data_logger.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\pid.h</FilePath>
+              <FilePath>.\data_logger.h</FilePath>
+            </File>
+            <File>
+              <FileName>delay.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\delay.h</FilePath>
+            </File>
+            <File>
+              <FileName>hcsr04.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\hcsr04.h</FilePath>
             </File>
             <File>
               <FileName>pinmap.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\pinmap.h</FilePath>
-            </File>
-            <File>
-              <FileName>ultrasonic.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\ultrasonic.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -687,16 +682,6 @@
               <FileName>bsp.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\bsp.c</FilePath>
-            </File>
-            <File>
-              <FileName>data_logger.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\data_logger.c</FilePath>
-            </File>
-            <File>
-              <FileName>delay.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\delay.c</FilePath>
             </File>
             <File>
               <FileName>encoder.c</FileName>
@@ -729,9 +714,19 @@
               <FilePath>.\pid.c</FilePath>
             </File>
             <File>
-              <FileName>ultrasonic.c</FileName>
+              <FileName>data_logger.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\ultrasonic.c</FilePath>
+              <FilePath>.\data_logger.c</FilePath>
+            </File>
+            <File>
+              <FileName>delay.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\delay.c</FilePath>
+            </File>
+            <File>
+              <FileName>hcsr04.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\hcsr04.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -17,8 +17,8 @@
    Encoder 2 A        PC6    TIM8_CH1 (AF3)    16 bit      (encoder2.c)
    Encoder 2 B        PC7    TIM8_CH2 (AF3)
 
-   HC-SR04 Trig       PA2    GPIO ra
-   HC-SR04 Echo       PA3    GPIO vao          dung TIM5 (1 MHz) lam goc thoi gian
+   HC-SR04 Trig       PA2    GPIO ra           (hcsr04.c)
+   HC-SR04 Echo       PA3    EXTI3 (2 canh)    chia ap 5 V; TIM5 (1 MHz) lam goc thoi gian
    ===================================================================== */
 
 /* ---------- Dong co 2 (TIM4, 16 bit, APB1 84 MHz) ---------- */
@@ -43,12 +43,6 @@
 #define ENCODER2_B_PIN_SOURCE       GPIO_PinSource7
 #define ENCODER2_GPIO_AF            GPIO_AF_TIM8
 
-/* ---------- HC-SR04 ---------- */
-#define ULTRASONIC_GPIO             GPIOA
-#define ULTRASONIC_GPIO_RCC         RCC_AHB1Periph_GPIOA
-#define ULTRASONIC_TRIG_PIN         GPIO_Pin_2
-#define ULTRASONIC_ECHO_PIN         GPIO_Pin_3
-#define ULTRASONIC_TIMER            TIM5
-#define ULTRASONIC_TIMER_RCC        RCC_APB1Periph_TIM5
+/* ---------- HC-SR04: macro chan/timer nam trong hcsr04.h ---------- */
 
 #endif
