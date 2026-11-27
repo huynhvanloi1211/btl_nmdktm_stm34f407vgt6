@@ -35,5 +35,11 @@
 .\objects\main.o: .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_dcmi.h
 .\objects\main.o: .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_fsmc.h
 .\objects\main.o: delay.h
+.\objects\main.o: motor.h
+.\objects\main.o: motor2.h
+.\objects\main.o: encoder.h
+.\objects\main.o: encoder2.h
 .\objects\main.o: hcsr04.h
 .\objects\main.o: pinmap.h
+.\objects\main.o: pid1.h
+.\objects\main.o: pid2.h

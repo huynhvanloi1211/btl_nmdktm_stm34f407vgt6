@@ -663,6 +663,16 @@
               <FileType>5</FileType>
               <FilePath>.\pinmap.h</FilePath>
             </File>
+            <File>
+              <FileName>pid1.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\pid1.h</FilePath>
+            </File>
+            <File>
+              <FileName>pid2.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\pid2.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -709,11 +719,6 @@
               <FilePath>.\motor2.c</FilePath>
             </File>
             <File>
-              <FileName>pid.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\pid.c</FilePath>
-            </File>
-            <File>
               <FileName>data_logger.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\data_logger.c</FilePath>
@@ -727,6 +732,16 @@
               <FileName>hcsr04.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\hcsr04.c</FilePath>
+            </File>
+            <File>
+              <FileName>pid1.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\pid1.c</FilePath>
+            </File>
+            <File>
+              <FileName>pid2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\pid2.c</FilePath>
             </File>
           </Files>
         </Group>

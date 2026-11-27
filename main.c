@@ -1,116 +1,179 @@
 #include "stm32f4xx.h"
-#include "stm32f4xx_gpio.h"
-#include "stm32f4xx_rcc.h"
 
 #include "delay.h"
+#include "motor.h"
+#include "motor2.h"
+#include "encoder.h"
+#include "encoder2.h"
 #include "hcsr04.h"
+#include "pid1.h"
+#include "pid2.h"
 
-/* ================= MACRO CAU HINH LED ================= */
-#define LED_GPIO_PORT           GPIOD
-#define LED_GPIO_CLK            RCC_AHB1Periph_GPIOD
-#define LED_UNDER_1M_PIN        GPIO_Pin_14     /* Khoang cach < 100 cm */
-#define LED_OVER_1M_PIN         GPIO_Pin_15     /* Khoang cach >= 100 cm */
+/* ================= CAU HINH NGUONG KHOANG CACH & TOC DO ================= */
+#define CONTROL_PERIOD_MS       50U         /* Chu ky dieu khien toc do (ms) */
+#define US_PERIOD_MS            100U        /* Chu ky kich do sieu am (ms) */
 
-#define DISTANCE_THRESHOLD_CM   100.0f          /* Nguong 1m = 100 cm */
-#define US_TRIGGER_PERIOD_MS    100U            /* Chu ky kich do sieu am (ms) */
-#define LED_BLINK_PERIOD_MS     200U            /* Chu ky nhay LED (ms) */
+#define STOP_DISTANCE_CM        50.0f       /* Duoi 50cm -> dung; >= 50cm -> chay */
+#define RUN_SPEED_RPM           120.0f      /* Toc do dat khi xe chay (RPM) */
+#define AVG_WINDOW              3U          /* So mau loc trung binh truot */
 
-/* ================= MACRO DIEU KHIEN LED ================= */
-#define LED_PD14_TOGGLE()       GPIO_ToggleBits(LED_GPIO_PORT, LED_UNDER_1M_PIN)
-#define LED_PD14_OFF()          GPIO_ResetBits(LED_GPIO_PORT, LED_UNDER_1M_PIN)
+/* Bien toan cuc de theo doi nhanh trong Watch Window */
+volatile float    raw_distance_cm  = -1.0f;
+volatile float    filt_distance_cm = -1.0f;
+volatile float    target_rpm_cmd   = 0.0f;
+volatile uint8_t  car_running_flag = 0U;
+volatile uint32_t us_trig_count    = 0U;
+volatile uint32_t us_valid_count   = 0U;
 
-#define LED_PD15_TOGGLE()       GPIO_ToggleBits(LED_GPIO_PORT, LED_OVER_1M_PIN)
-#define LED_PD15_OFF()          GPIO_ResetBits(LED_GPIO_PORT, LED_OVER_1M_PIN)
+static float    dist_buf[AVG_WINDOW];
+static uint8_t  dist_idx           = 0U;
+static uint8_t  dist_count         = 0U;
+static float    dist_sum           = 0.0f;
 
-/* Bien toan cuc de theo doi trong Watch Window khi debug */
-volatile float distance_cm = -1.0f;
-volatile uint32_t trigger_count = 0;
-volatile uint32_t echo_ok_count = 0;
+static uint32_t next_ctrl_tick     = 0U;
+static uint32_t next_us_tick       = 0U;
 
-static void LED_Init(void);
+static void Stop_Motors_And_Reset_PID(void)
+{
+    Motor_Stop();
+    Motor2_Stop();
+    PID1_Reset();
+    PID2_Reset();
+}
+
+static void Reset_Distance_Filter(void)
+{
+    uint8_t i;
+    dist_idx   = 0U;
+    dist_count = 0U;
+    dist_sum   = 0.0f;
+    for (i = 0U; i < AVG_WINDOW; i++)
+    {
+        dist_buf[i] = 0.0f;
+    }
+    filt_distance_cm = -1.0f;
+}
+
+static float Update_Distance_Filter(float d_cm)
+{
+    if (dist_count < AVG_WINDOW)
+    {
+        dist_buf[dist_idx] = d_cm;
+        dist_sum += d_cm;
+        dist_count++;
+    }
+    else
+    {
+        dist_sum -= dist_buf[dist_idx];
+        dist_buf[dist_idx] = d_cm;
+        dist_sum += d_cm;
+    }
+
+    dist_idx++;
+    if (dist_idx >= AVG_WINDOW)
+    {
+        dist_idx = 0U;
+    }
+
+    return dist_sum / (float)dist_count;
+}
 
 int main(void)
 {
-    uint32_t last_trigger_tick;
-    uint32_t last_led_tick;
-    float d;
+    float    ts_sec = (float)CONTROL_PERIOD_MS / 1000.0f;
+    uint32_t now_tick;
+    float    d_meas;
 
     SystemCoreClockUpdate();
     Delay_Init();
-    LED_Init();
+
+    Motor_Init();
+    Motor2_Init();
+    Encoder_Init();
+    Encoder2_Init();
     Ultrasonic_Init();
 
-    last_trigger_tick = Delay_GetTick();
-    last_led_tick = Delay_GetTick();
+    PID1_Init(ts_sec);
+    PID2_Init(ts_sec);
+    Reset_Distance_Filter();
 
-    /* Kich do lan dau ngay khi khoi dong */
+    now_tick       = Delay_GetTick();
+    next_ctrl_tick = now_tick + CONTROL_PERIOD_MS;
+
+    /* Kich do sieu am lan dau */
     Ultrasonic_Trigger();
-    trigger_count++;
+    us_trig_count++;
+    next_us_tick = now_tick + US_PERIOD_MS;
 
     while (1)
     {
-        uint32_t now_tick = Delay_GetTick();
+        now_tick = Delay_GetTick();
 
-        /* 1. Phat xung Trig dinh ky moi 100 ms (khong chan CPU cho Echo) */
-        if ((now_tick - last_trigger_tick) >= US_TRIGGER_PERIOD_MS)
+        /* 1. Kich xung sieu am dinh ky moi 100 ms */
+        if ((int32_t)(now_tick - next_us_tick) >= 0)
         {
-            last_trigger_tick = now_tick;
+            next_us_tick += US_PERIOD_MS;
             Ultrasonic_Trigger();
-            trigger_count++;
+            us_trig_count++;
         }
 
-        /* 2. Khi ngat EXTI1 do xong 1 xung Echo, cap nhat khoang cach */
+        /* 2. Doc ket qua khi ngat EXTI1 do xong Echo */
         if (Ultrasonic_IsReady() != 0U)
         {
-            d = Ultrasonic_GetLatestDistance_cm();
-            distance_cm = d;
-            if (d > 0.0f)
+            d_meas = Ultrasonic_GetLatestDistance_cm();
+            raw_distance_cm = d_meas;
+
+            if (d_meas > 0.0f)
             {
-                echo_ok_count++;
+                us_valid_count++;
+                filt_distance_cm = Update_Distance_Filter(d_meas);
+            }
+            else
+            {
+                /* Mat tin hieu hoac ngoai tam do */
+                Reset_Distance_Filter();
             }
         }
 
-        /* 3. Cap nhat trang thai LED dinh ky moi 200 ms */
-        if ((now_tick - last_led_tick) >= LED_BLINK_PERIOD_MS)
+        /* 3. Vong dieu khien xe dinh ky moi 50 ms */
+        if ((int32_t)(now_tick - next_ctrl_tick) >= 0)
         {
-            last_led_tick = now_tick;
+            next_ctrl_tick += CONTROL_PERIOD_MS;
 
-            if (distance_cm > 0.0f)
+            Encoder_Update();
+            Encoder2_Update();
+
+            /* Kiem tra dieu kien khoang cach: < 50 cm thi dung, >= 50 cm thi chay */
+            if ((filt_distance_cm > 0.0f) && (filt_distance_cm < STOP_DISTANCE_CM))
             {
-                if (distance_cm >= DISTANCE_THRESHOLD_CM)
+                target_rpm_cmd   = 0.0f;
+                car_running_flag = 0U;
+                Stop_Motors_And_Reset_PID();
+            }
+            else if (filt_distance_cm >= STOP_DISTANCE_CM)
+            {
+                target_rpm_cmd   = RUN_SPEED_RPM;
+                car_running_flag = 1U;
+
+                (void)PID1_Step(target_rpm_cmd, Encoder_Speed_RPM);
+                (void)PID2_Step(target_rpm_cmd, Encoder2_Speed_RPM);
+
+                if ((PID1_IsFault() != 0U) || (PID2_IsFault() != 0U))
                 {
-                    LED_PD14_OFF();
-                    LED_PD15_TOGGLE();
-                }
-                else
-                {
-                    LED_PD15_OFF();
-                    LED_PD14_TOGGLE();
+                    Stop_Motors_And_Reset_PID();
+                    while (1)
+                    {
+                        __NOP();
+                    }
                 }
             }
             else
             {
-                /* Mat tin hieu / ngoai tam do */
-                LED_PD14_OFF();
-                LED_PD15_OFF();
+                /* Chua co du lieu hop le -> giu dung de an toan */
+                target_rpm_cmd   = 0.0f;
+                car_running_flag = 0U;
+                Stop_Motors_And_Reset_PID();
             }
         }
     }
-}
-
-static void LED_Init(void)
-{
-    GPIO_InitTypeDef GPIO_InitStructure;
-
-    RCC_AHB1PeriphClockCmd(LED_GPIO_CLK, ENABLE);
-
-    GPIO_InitStructure.GPIO_Pin = LED_UNDER_1M_PIN | LED_OVER_1M_PIN;
-    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT;
-    GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
-    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
-    GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_NOPULL;
-    GPIO_Init(LED_GPIO_PORT, &GPIO_InitStructure);
-
-    LED_PD14_OFF();
-    LED_PD15_OFF();
 }
