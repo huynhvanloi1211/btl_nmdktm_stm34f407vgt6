@@ -7,163 +7,259 @@
 #include "encoder2.h"
 #include "delay.h"
 #include "data_logger.h"
+#include "pid.h"
 
 /* =====================================
-   NHAN DANG DONG CO - BUOC NHAY 10%..100% DUTY
-   Chon dong co va chieu quay o day:
+   DIEU KHIEN TOC DO 2 BANH, CO CHIEU TIEN / LUI (PI CO DAU)
 
-     IDENT_MOTOR    1 hoac 2
-     IDENT_REVERSE  0 = chay tien (Motor_Forward / Motor2_Forward)
-                    1 = chay lui  (Motor_Reverse / Motor2_Reverse)
-   Luu y: do cung dieu kien tai (nhac banh hoac de tren san) voi lan do
-   chieu tien de so sanh duoc.
+   - Toc do dat co dau: duong = banh quay tien, am = banh quay lui.
+   - PI dau ra tu -DUTY_LIMIT den +DUTY_LIMIT:
+       u > 0  -> cap PWM chieu tien
+       u < 0  -> cap PWM chieu lui
+     Khi can giam toc, u doi dau va dong co chay nguoc de ham.
+   - He so PI lay tu motor_id_pid_4runs.m: nhan dang ca chieu tien va lui,
+     dung 1 bo he so chung cho 2 chieu (chenh lech 2 chieu nho).
 
-   Moi mau (sample) = 1 chu ky ENCODER_SAMPLE_TIME_MS:
-     1. Cho den moc thoi gian ke tiep (khong troi)
-     2. Encoder_Update()  -> delta/rpm TRUNG BINH trong chu ky vua qua
-     3. Ghi log voi duty DANG DUOC AP DUNG trong chu ky do
-   Toc do ghi nguyen dau cua encoder (khong dao dau);
-   motor_id_2motors.m tu dong doi dau khi nhan dang.
-	 
+   Moi chu ky 50 ms:
+     1. Cho den moc thoi gian (khong troi)
+     2. Encoder_Update() + Encoder2_Update()
+     3. PI cho tung banh, ap dung duty cho chu ky ke tiep
+     4. Ghi log cua 1 banh (LOG_WHEEL), duty co dau
+
+   Ghi log: duty_percent la so co dau (duong = tien, am = lui). Neu cot nay
+   ra so rat lon (4294967xxx) trong CSV, sua SaveLog.ini in bang %d voi ep
+   kieu (int).
    ===================================== */
 
-#define IDENT_MOTOR         1
-#define IDENT_REVERSE       0
-/* ---- Cau hinh thi nghiem ---- */
-#define NUM_LEVELS          10U
-#define INITIAL_REST_MS     2000U   /* dong co dung yen luc dau            */
-#define STEP_ON_MS          5000U   /* thoi gian chay moi muc duty         */
-#define STEP_REST_MS        3000U   /* nghi (duty = 0) cho dong co dung hat */
+/* Banh duoc ghi log: 1 hoac 2 (chay 2 lan de co du lieu hai banh) */
+#define LOG_WHEEL           1
 
-/* Tong so mau se ghi */
-#define TOTAL_SAMPLES \
-    ((INITIAL_REST_MS + NUM_LEVELS * (STEP_ON_MS + STEP_REST_MS)) \
-     / ENCODER_SAMPLE_TIME_MS)
+/* He so PI chung cho 2 chieu (motor_id_pid_4runs.m, TB hinh hoc tien/lui) */
+#define W1_KP               0.2498f
+#define W1_KI               1.2462f
+#define W2_KP               0.2863f
+#define W2_KI               1.5221f
 
-/* Loi bien dich neu buffer khong du (mang kich thuoc am) */
-typedef char log_buffer_size_check[(TOTAL_SAMPLES <= LOG_MAX_SAMPLES) ? 1 : -1];
+/* Chieu: kiem tra truoc khi chay (xem phan "Kiem tra chieu" ben duoi)
+   *_DRIVE_DIR = +1: u > 0 goi ham Forward, tien thi xe tien
+               = -1: u > 0 goi ham Reverse (banh gan nguoc chieu)
+   *_SPEED_DIR = +1: Encoder doc duong khi u > 0
+               = -1: Encoder doc am khi u > 0 */
+#define W1_DRIVE_DIR        1
+#define W1_SPEED_DIR        1
+#define W2_DRIVE_DIR        1
+#define W2_SPEED_DIR        1
 
-static const uint8_t duty_levels[NUM_LEVELS] =
+/* Gioi han duty (%). Khi thu lan dau nen dat thap hon (vi du 70) de han che
+   dong khi dao chieu o toc do cao. */
+#define DUTY_LIMIT          70.0f
+
+/* Toc do duoi muc nay va toc do dat = 0: coi nhu dung, tha troi, reset PI */
+#define STOP_SPEED_RPM      5.0f
+
+/* Neu duty cham gioi han ma banh quay nguoc chieu keo tu 1.5 s thi dung
+   toan bo (nhieu kha nang sai dau SPEED_DIR hoac DRIVE_DIR) */
+#define FAULT_SAMPLES       30U
+
+/* ---- Ke hoach toc do dat (rpm, co dau) cho ca hai banh ---- */
+typedef struct
 {
-    10, 20, 30, 40, 50, 60, 70, 80, 90, 100
+    float    ref_rpm;
+    uint32_t duration_ms;
+
+} Step_t;
+
+static const Step_t profile[] =
+{
+    {    0.0f, 1000U },
+    {  100.0f, 3000U },
+    {  150.0f, 3000U },
+    {    0.0f, 2000U },
+    { -100.0f, 3000U },
+    { -150.0f, 3000U },
+    {    0.0f, 2000U },
+    {  100.0f, 3000U },
+    { -100.0f, 3000U },     /* dao chieu truc tiep */
+    {    0.0f, 2000U }
 };
 
-/* Thoi gian thi nghiem lien tuc (ms), KHONG reset giua cac doan */
-static uint32_t log_time_ms = 0;
+#define NUM_STEPS   (sizeof(profile) / sizeof(profile[0]))
 
-/* Moc thoi gian lay mau ke tiep (SysTick ms) */
+/* Tong thoi gian = 22 s -> 440 mau */
+#define TOTAL_SAMPLES_MS    (1000U + 3000U + 3000U + 2000U + 3000U + 3000U \
+                             + 2000U + 3000U + 3000U + 2000U)
+#define TOTAL_SAMPLES       (TOTAL_SAMPLES_MS / ENCODER_SAMPLE_TIME_MS)
+
+/* Loi bien dich neu buffer log khong du */
+typedef char log_buffer_size_check[(TOTAL_SAMPLES <= LOG_MAX_SAMPLES) ? 1 : -1];
+
+static PI_Controller_t pi[2];
+static uint32_t        fault_count[2];
+
+static uint32_t log_time_ms = 0;
 static uint32_t next_tick = 0;
 
 
-/* ---- Truu tuong hoa dong co 1 / 2 ---- */
-static void Ident_Drive(uint8_t duty)
+static float absf(float x)
 {
-    if (duty == 0U)
-    {
-#if (IDENT_MOTOR == 1)
-        Motor_Stop();
-#else
-        Motor2_Stop();
-#endif
-        return;
-    }
-
-#if (IDENT_MOTOR == 1)
-    #if (IDENT_REVERSE == 0)
-        Motor_Forward(duty);
-    #else
-        Motor_Reverse(duty);
-    #endif
-#else
-    #if (IDENT_REVERSE == 0)
-        Motor2_Forward(duty);
-    #else
-        Motor2_Reverse(duty);
-    #endif
-#endif
+    return (x < 0.0f) ? -x : x;
 }
 
-static void Ident_Stop_All(void)
+
+static void Stop_All(void)
 {
     Motor_Stop();
     Motor2_Stop();
 }
 
-static void Ident_Encoder_Update(void)
-{
-#if (IDENT_MOTOR == 1)
-    Encoder_Update();
-#else
-    Encoder2_Update();
-#endif
-}
 
-static int32_t Ident_Delta(void)
+/* Cho den moc lay mau ke tiep (chong troi thoi gian) */
+static void Wait_Next_Sample(void)
 {
-#if (IDENT_MOTOR == 1)
-    return Encoder_Delta;
-#else
-    return Encoder2_Delta;
-#endif
-}
+    next_tick += ENCODER_SAMPLE_TIME_MS;
 
-static float Ident_Speed_RPM(void)
-{
-#if (IDENT_MOTOR == 1)
-    return Encoder_Speed_RPM;
-#else
-    return Encoder2_Speed_RPM;
-#endif
+    while ((int32_t)(Delay_GetTick() - next_tick) < 0)
+    {
+        /* Wait */
+    }
 }
 
 
-void Motor_Run_Log(
-    uint8_t duty,
-    uint32_t duration_ms
-)
+/* Doi ca hai dong co dung han truoc khi bat dau. Toi da 10 s. */
+static void Wait_Until_Stopped(void)
+{
+    uint32_t still = 0;
+    uint32_t guard = 0;
+
+    Stop_All();
+
+    next_tick = Delay_GetTick();
+
+    while ((still < 10U) && (guard < 200U))
+    {
+        Wait_Next_Sample();
+
+        Encoder_Update();
+        Encoder2_Update();
+
+        if ((Encoder_Delta  >= -1) && (Encoder_Delta  <= 1) &&
+            (Encoder2_Delta >= -1) && (Encoder2_Delta <= 1))
+        {
+            still++;
+        }
+        else
+        {
+            still = 0;
+        }
+
+        guard++;
+    }
+}
+
+
+/* Ap dung dau ra u (co dau, theo quy uoc banh duong = tien) cho banh w (0/1) */
+static void Wheel_Apply(uint32_t w, float u)
+{
+    float   v;
+    uint8_t duty;
+
+    v = (w == 0U) ? (float)W1_DRIVE_DIR * u : (float)W2_DRIVE_DIR * u;
+
+    duty = (uint8_t)(absf(v) + 0.5f);
+
+    if (duty == 0U)
+    {
+        if (w == 0U) { Motor_Stop(); } else { Motor2_Stop(); }
+    }
+    else if (v > 0.0f)
+    {
+        if (w == 0U) { Motor_Forward(duty); } else { Motor2_Forward(duty); }
+    }
+    else
+    {
+        if (w == 0U) { Motor_Reverse(duty); } else { Motor2_Reverse(duty); }
+    }
+}
+
+
+/* Chay mot doan voi toc do dat khong doi, cho ca hai banh */
+static void Run_Step(float ref_rpm, uint32_t duration_ms)
 {
     uint32_t samples = duration_ms / ENCODER_SAMPLE_TIME_MS;
-
-    /* Buffer day roi thi khong chay dong co nua */
-    if (Motor_Log_Finished)
-    {
-        Ident_Stop_All();
-        return;
-    }
-
-    /* Set motor duty (ap dung cho toan bo doan nay) */
-    Ident_Drive(duty);
+    float    speed[2];
+    float    u[2];
+    int32_t  delta_log;
+    uint32_t w;
 
     while (samples > 0U)
     {
         samples--;
 
-        /* Cho den moc lay mau (chong troi thoi gian) */
-        next_tick += ENCODER_SAMPLE_TIME_MS;
+        Wait_Next_Sample();
 
-        while ((int32_t)(Delay_GetTick() - next_tick) < 0)
+        /* Toc do trung binh cua chu ky vua qua, theo quy uoc banh duong = tien */
+        Encoder_Update();
+        Encoder2_Update();
+
+        speed[0] = (float)W1_SPEED_DIR * Encoder_Speed_RPM;
+        speed[1] = (float)W2_SPEED_DIR * Encoder2_Speed_RPM;
+
+        for (w = 0U; w < 2U; w++)
         {
-            /* Wait */
+            if ((absf(ref_rpm) < 1.0f) && (absf(speed[w]) < STOP_SPEED_RPM))
+            {
+                PI_Reset(&pi[w]);
+                u[w] = 0.0f;
+            }
+            else
+            {
+                u[w] = PI_Update(&pi[w], ref_rpm, speed[w]);
+            }
+
+            /* Bao ve sai dau: duty cham gioi han ma banh quay nguoc chieu keo dai */
+            if ((absf(u[w]) >= (DUTY_LIMIT - 0.5f)) && ((u[w] * speed[w]) < 0.0f))
+            {
+                fault_count[w]++;
+            }
+            else
+            {
+                fault_count[w] = 0U;
+            }
+
+            if (fault_count[w] >= FAULT_SAMPLES)
+            {
+                Stop_All();
+                Motor_Log_Finished = 1;
+                while (1)
+                {
+                    __NOP();   /* dung han: kiem tra SPEED_DIR / DRIVE_DIR */
+                }
+            }
+
+            Wheel_Apply(w, u[w]);
         }
 
-        /* Doc encoder: delta cua chu ky vua qua */
-        Ident_Encoder_Update();
-
-        /* Thoi diem cuoi chu ky */
+        /* Ghi log cua banh LOG_WHEEL */
         log_time_ms += ENCODER_SAMPLE_TIME_MS;
 
-        /* Save data into RAM */
+#if (LOG_WHEEL == 1)
+        delta_log = (int32_t)W1_SPEED_DIR * Encoder_Delta;
+        w = 0U;
+#else
+        delta_log = (int32_t)W2_SPEED_DIR * Encoder2_Delta;
+        w = 1U;
+#endif
+
         DataLogger_Record(
             log_time_ms,
-            duty,
-            Ident_Delta(),
-            Ident_Speed_RPM()
+            (uint32_t)(int32_t)((u[w] >= 0.0f) ? (u[w] + 0.5f) : (u[w] - 0.5f)),
+            delta_log,
+            speed[w]
         );
 
-        /* Stop if buffer is full */
         if (Motor_Log_Finished)
         {
-            Ident_Stop_All();
+            Stop_All();
             return;
         }
     }
@@ -177,6 +273,7 @@ void Motor_Run_Log(
 int main(void)
 {
     uint32_t i;
+    float    ts = (float)ENCODER_SAMPLE_TIME_MS / 1000.0f;
 
     Delay_Init();
 
@@ -188,22 +285,27 @@ int main(void)
 
     DataLogger_Init();
 
-    /* Bat dau lich lay mau tu bay gio */
+    PI_Init(&pi[0], W1_KP, W1_KI, ts, -DUTY_LIMIT, DUTY_LIMIT);
+    PI_Init(&pi[1], W2_KP, W2_KI, ts, -DUTY_LIMIT, DUTY_LIMIT);
+
+    fault_count[0] = 0U;
+    fault_count[1] = 0U;
+
+    Wait_Until_Stopped();
+
     next_tick = Delay_GetTick();
 
-    /* Dong co dung yen, ghi lai goc 0 */
-    Motor_Run_Log(0, INITIAL_REST_MS);
-
-    /* Buoc nhay 10% .. 100%, moi buoc co doan nghi de dong co dung hat */
-    for (i = 0; i < NUM_LEVELS; i++)
+    for (i = 0; i < NUM_STEPS; i++)
     {
-        Motor_Run_Log(duty_levels[i], STEP_ON_MS);
+        Run_Step(profile[i].ref_rpm, profile[i].duration_ms);
 
-        Motor_Run_Log(0, STEP_REST_MS);
+        if (Motor_Log_Finished)
+        {
+            break;
+        }
     }
 
-    /* Finish experiment */
-    Ident_Stop_All();
+    Stop_All();
 
     Motor_Log_Finished = 1;
 
@@ -214,3 +316,13 @@ int main(void)
         __NOP();
     }
 }
+
+/* =====================================
+   KIEM TRA CHIEU (lam truoc khi chay profile)
+   Voi tung banh: cho banh chay tien khoang 30% duty, mo debugger va xem
+   Encoder_Speed_RPM (banh 1) hoac Encoder2_Speed_RPM (banh 2).
+     - Banh quay theo huong xe tien?  Neu khong, doi DRIVE_DIR cua banh do.
+     - Toc do doc duoc duong khi banh quay tien?  Neu am, doi SPEED_DIR.
+   Sai dau SPEED_DIR lam PI thanh hoi tiep duong, duty chay len gioi han;
+   bao ve FAULT_SAMPLES se dung chuong trinh sau khoang 1,5 s.
+   ===================================== */

@@ -40,3 +40,4 @@
 .\objects\main.o: encoder2.h
 .\objects\main.o: delay.h
 .\objects\main.o: data_logger.h
+.\objects\main.o: pid.h

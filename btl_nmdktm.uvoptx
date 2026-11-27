@@ -153,64 +153,39 @@
         <Ww>
           <count>0</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Encoder_Count</ItemText>
+          <ItemText>Encoder2_Delta</ItemText>
         </Ww>
         <Ww>
           <count>1</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Encoder_Delta</ItemText>
+          <ItemText>Encoder2_Speed_RPM</ItemText>
         </Ww>
         <Ww>
           <count>2</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Encoder_Total_Count</ItemText>
+          <ItemText>Encoder_Delta</ItemText>
         </Ww>
         <Ww>
           <count>3</count>
           <WinNumber>1</WinNumber>
           <ItemText>Encoder_Speed_RPM</ItemText>
         </Ww>
-        <Ww>
-          <count>4</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Encoder_Direction</ItemText>
-        </Ww>
-        <Ww>
-          <count>5</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Robot_Speed_KMH</ItemText>
-        </Ww>
-        <Ww>
-          <count>6</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Robot_Distance</ItemText>
-        </Ww>
-        <Ww>
-          <count>7</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Robot_Angular_Velocity</ItemText>
-        </Ww>
       </WatchWindow1>
       <WatchWindow2>
         <Ww>
           <count>0</count>
           <WinNumber>2</WinNumber>
-          <ItemText>Motor_Log_Buffer[1000U]</ItemText>
+          <ItemText>Motor_Log_Finished</ItemText>
         </Ww>
         <Ww>
           <count>1</count>
           <WinNumber>2</WinNumber>
-          <ItemText>Motor_Log_Count</ItemText>
+          <ItemText>fault_count[0]</ItemText>
         </Ww>
         <Ww>
           <count>2</count>
           <WinNumber>2</WinNumber>
-          <ItemText>Motor_Log_Finished</ItemText>
-        </Ww>
-        <Ww>
-          <count>3</count>
-          <WinNumber>2</WinNumber>
-          <ItemText>&amp;Motor_Log_Buffer[0]</ItemText>
+          <ItemText>fault_count[1]</ItemText>
         </Ww>
       </WatchWindow2>
       <MemoryWindow1>

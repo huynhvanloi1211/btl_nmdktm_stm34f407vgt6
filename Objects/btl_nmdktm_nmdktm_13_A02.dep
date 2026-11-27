@@ -1746,7 +1746,7 @@ I (.\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\STM32F4xx_StdPeriph_Dr
 I (.\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_fsmc.h)(0x61F25A36)
 I (encoder.h)(0x6AFDE3D2)
 I (pinmap.h)(0x6B02D90A)
-F (.\main.c)(0x6B099792)(-c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I .\inc -I .\src -I .\startup -I .\config -I .\stm_lib -I .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Include -I .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Device\ST\STM32F4xx\Include -I .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\STM32F4xx_StdPeriph_Driver\inc -I ..\btl_nmdktm-IC:\download\app_study\keilc\keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="531" -DSTM32F407xx -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -D_USE_WRITE="1" -DHSE_VALUE="8000000"-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+F (.\main.c)(0x6B099F0F)(-c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I .\inc -I .\src -I .\startup -I .\config -I .\stm_lib -I .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Include -I .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Device\ST\STM32F4xx\Include -I .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\STM32F4xx_StdPeriph_Driver\inc -I ..\btl_nmdktm-IC:\download\app_study\keilc\keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="531" -DSTM32F407xx -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -D_USE_WRITE="1" -DHSE_VALUE="8000000"-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
 I (.\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x62062B64)
 I (.\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Include\core_cm4.h)(0x61F12857)
 I (C:\download\app_study\keilc\keil_v5\ARM\ARMCC\include\stdint.h)(0x5EC7840C)
@@ -1787,6 +1787,7 @@ I (encoder.h)(0x6AFDE3D2)
 I (encoder2.h)(0x6B02D8FB)
 I (delay.h)(0x6AFE0C6A)
 I (data_logger.h)(0x6AFE0C74)
+I (pid.h)(0x6B015F14)
 F (.\motor.c)(0x6B099792)(-c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I .\inc -I .\src -I .\startup -I .\config -I .\stm_lib -I .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Include -I .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Device\ST\STM32F4xx\Include -I .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\STM32F4xx_StdPeriph_Driver\inc -I ..\btl_nmdktm-IC:\download\app_study\keilc\keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="531" -DSTM32F407xx -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -D_USE_WRITE="1" -DHSE_VALUE="8000000"-o .\objects\motor.o --omf_browse .\objects\motor.crf --depend .\objects\motor.d)
 I (motor.h)(0x6AFDE993)
 I (.\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x62062B64)
