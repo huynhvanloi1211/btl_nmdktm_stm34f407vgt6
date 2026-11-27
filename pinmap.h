@@ -44,5 +44,13 @@
 #define ENCODER2_GPIO_AF            GPIO_AF_TIM8
 
 /* ---------- HC-SR04: macro chan/timer nam trong hcsr04.h ---------- */
+/* ---------- Cam bien sieu am HC-SR04 (PC0 = Trig, PC1 = Echo, TIM5 1MHz) ---------- */
+#define US_GPIO_PORT                GPIOC
+#define US_GPIO_CLK                 RCC_AHB1Periph_GPIOC
+#define US_TRIG_PIN                 GPIO_Pin_0
+#define US_ECHO_PIN                 GPIO_Pin_1
 
+#define US_TIM                      TIM5
+#define US_TIM_CLK                  RCC_APB1Periph_TIM5
+#define US_TIM_PRESCALER            84U     /* APB1 Timer Clock = 84MHz -> 1 tick = 1us */
 #endif

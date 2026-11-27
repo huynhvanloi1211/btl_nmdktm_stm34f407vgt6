@@ -3,71 +3,101 @@
 #include "stm32f4xx_rcc.h"
 
 #include "delay.h"
-#include "data_logger.h"
 #include "hcsr04.h"
 
+/* ================= MACRO CAU HINH LED ================= */
+#define LED_GPIO_PORT           GPIOD
+#define LED_GPIO_CLK            RCC_AHB1Periph_GPIOD
+#define LED_UNDER_1M_PIN        GPIO_Pin_14     /* Khoang cach < 100 cm */
+#define LED_OVER_1M_PIN         GPIO_Pin_15     /* Khoang cach >= 100 cm */
 
-/* ================= MACRO C?U HÌNH LED ================= */
-#define LED_GPIO_PORT       GPIOD
-#define LED_GPIO_CLK        RCC_AHB1Periph_GPIOD
-#define LED_UNDER_1M_PIN    GPIO_Pin_14     // Du?i 1m nháy PD14
-#define LED_OVER_1M_PIN     GPIO_Pin_15     // Trên 1m nháy PD15
+#define DISTANCE_THRESHOLD_CM   100.0f          /* Nguong 1m = 100 cm */
+#define US_TRIGGER_PERIOD_MS    100U            /* Chu ky kich do sieu am (ms) */
+#define LED_BLINK_PERIOD_MS     200U            /* Chu ky nhay LED (ms) */
 
-#define DISTANCE_THRESHOLD  100.0f          // Ngu?ng 1m = 100cm
+/* ================= MACRO DIEU KHIEN LED ================= */
+#define LED_PD14_TOGGLE()       GPIO_ToggleBits(LED_GPIO_PORT, LED_UNDER_1M_PIN)
+#define LED_PD14_OFF()          GPIO_ResetBits(LED_GPIO_PORT, LED_UNDER_1M_PIN)
 
-/* ================= MACRO ÐI?U KHI?N LED ================= */
-#define LED_PD14_TOGGLE()   GPIO_ToggleBits(LED_GPIO_PORT, LED_UNDER_1M_PIN)
-#define LED_PD14_OFF()      GPIO_ResetBits(LED_GPIO_PORT, LED_UNDER_1M_PIN)
+#define LED_PD15_TOGGLE()       GPIO_ToggleBits(LED_GPIO_PORT, LED_OVER_1M_PIN)
+#define LED_PD15_OFF()          GPIO_ResetBits(LED_GPIO_PORT, LED_OVER_1M_PIN)
 
-#define LED_PD15_TOGGLE()   GPIO_ToggleBits(LED_GPIO_PORT, LED_OVER_1M_PIN)
-#define LED_PD15_OFF()      GPIO_ResetBits(LED_GPIO_PORT, LED_OVER_1M_PIN)
+/* Bien toan cuc de theo doi trong Watch Window khi debug */
+volatile float distance_cm = -1.0f;
+volatile uint32_t trigger_count = 0;
+volatile uint32_t echo_ok_count = 0;
 
-/* Bi?n toàn c?c d? ti?n theo dõi trong Watch window khi debug */
-volatile float distance = 0.0f;
-
-/* Nguyên m?u hàm c?c b? */
 static void LED_Init(void);
-static void Delay_ms(uint32_t ms);
 
 int main(void)
 {
-    /* Kh?i t?o h? th?ng LED và C?m bi?n siêu âm */
+    uint32_t last_trigger_tick;
+    uint32_t last_led_tick;
+    float d;
+
+    SystemCoreClockUpdate();
+    Delay_Init();
     LED_Init();
     Ultrasonic_Init();
 
+    last_trigger_tick = Delay_GetTick();
+    last_led_tick = Delay_GetTick();
+
+    /* Kich do lan dau ngay khi khoi dong */
+    Ultrasonic_Trigger();
+    trigger_count++;
+
     while (1)
     {
-        distance = Ultrasonic_GetDistance_cm();
+        uint32_t now_tick = Delay_GetTick();
 
-        if (distance > 0.0f)
+        /* 1. Phat xung Trig dinh ky moi 100 ms (khong chan CPU cho Echo) */
+        if ((now_tick - last_trigger_tick) >= US_TRIGGER_PERIOD_MS)
         {
-            if (distance >= DISTANCE_THRESHOLD)
+            last_trigger_tick = now_tick;
+            Ultrasonic_Trigger();
+            trigger_count++;
+        }
+
+        /* 2. Khi ngat EXTI1 do xong 1 xung Echo, cap nhat khoang cach */
+        if (Ultrasonic_IsReady() != 0U)
+        {
+            d = Ultrasonic_GetLatestDistance_cm();
+            distance_cm = d;
+            if (d > 0.0f)
             {
-                /* Kho?ng cách trên ho?c b?ng 1m: Nháy PD15, t?t PD14 */
-                LED_PD14_OFF();
-                LED_PD15_TOGGLE();
+                echo_ok_count++;
+            }
+        }
+
+        /* 3. Cap nhat trang thai LED dinh ky moi 200 ms */
+        if ((now_tick - last_led_tick) >= LED_BLINK_PERIOD_MS)
+        {
+            last_led_tick = now_tick;
+
+            if (distance_cm > 0.0f)
+            {
+                if (distance_cm >= DISTANCE_THRESHOLD_CM)
+                {
+                    LED_PD14_OFF();
+                    LED_PD15_TOGGLE();
+                }
+                else
+                {
+                    LED_PD15_OFF();
+                    LED_PD14_TOGGLE();
+                }
             }
             else
             {
-                /* Kho?ng cách du?i 1m: Nháy PD14, t?t PD15 */
+                /* Mat tin hieu / ngoai tam do */
+                LED_PD14_OFF();
                 LED_PD15_OFF();
-                LED_PD14_TOGGLE();
             }
         }
-        else
-        {
-            /* C?m bi?n l?i ho?c không có tín hi?u ph?n h?i: t?t c? 2 LED */
-            LED_PD14_OFF();
-            LED_PD15_OFF();
-        }
-
-        Delay_ms(100);
     }
 }
 
-/**
- * @brief  Kh?i t?o chân PD14 và PD15 làm Output di?u khi?n LED
- */
 static void LED_Init(void)
 {
     GPIO_InitTypeDef GPIO_InitStructure;
@@ -83,17 +113,4 @@ static void LED_Init(void)
 
     LED_PD14_OFF();
     LED_PD15_OFF();
-}
-
-/**
- * @brief  Hàm t?o tr? mili-giây tuong d?i ? xung h? th?ng 168MHz
- */
-static void Delay_ms(uint32_t ms)
-{
-    volatile uint32_t count;
-    while (ms--)
-    {
-        count = 42000;
-        while (count--);
-    }
 }
