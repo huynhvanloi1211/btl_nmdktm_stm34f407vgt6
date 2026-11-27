@@ -624,16 +624,6 @@
               <FilePath>.\bsp.h</FilePath>
             </File>
             <File>
-              <FileName>motor.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\motor.h</FilePath>
-            </File>
-            <File>
-              <FileName>encoder.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\encoder.h</FilePath>
-            </File>
-            <File>
               <FileName>data_logger.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\data_logger.h</FilePath>
@@ -642,6 +632,41 @@
               <FileName>delay.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\delay.h</FilePath>
+            </File>
+            <File>
+              <FileName>encoder.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\encoder.h</FilePath>
+            </File>
+            <File>
+              <FileName>encoder2.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\encoder2.h</FilePath>
+            </File>
+            <File>
+              <FileName>motor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\motor.h</FilePath>
+            </File>
+            <File>
+              <FileName>motor2.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\motor2.h</FilePath>
+            </File>
+            <File>
+              <FileName>pid.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\pid.h</FilePath>
+            </File>
+            <File>
+              <FileName>pinmap.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\pinmap.h</FilePath>
+            </File>
+            <File>
+              <FileName>ultrasonic.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\ultrasonic.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -664,16 +689,6 @@
               <FilePath>.\bsp.c</FilePath>
             </File>
             <File>
-              <FileName>motor.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\motor.c</FilePath>
-            </File>
-            <File>
-              <FileName>encoder.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\encoder.c</FilePath>
-            </File>
-            <File>
               <FileName>data_logger.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\data_logger.c</FilePath>
@@ -684,9 +699,39 @@
               <FilePath>.\delay.c</FilePath>
             </File>
             <File>
+              <FileName>encoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\encoder.c</FilePath>
+            </File>
+            <File>
+              <FileName>encoder2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\encoder2.c</FilePath>
+            </File>
+            <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>motor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\motor.c</FilePath>
+            </File>
+            <File>
+              <FileName>motor2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\motor2.c</FilePath>
+            </File>
+            <File>
+              <FileName>pid.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\pid.c</FilePath>
+            </File>
+            <File>
+              <FileName>ultrasonic.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\ultrasonic.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -4,7 +4,8 @@
 
 #include "stm32f4xx.h"
 
-#define LOG_MAX_SAMPLES     1000U
+/* 2000 mau x 16 byte = 32 KB RAM, du cho ~100 s o chu ky 50 ms */
+#define LOG_MAX_SAMPLES     2000U
 
 typedef struct
 {

@@ -34,4 +34,7 @@
 
 #define MOTOR_PWM_MAX               (MOTOR_PWM_PERIOD + 1U)
 
+void BSP_Motor_GPIO_Init(void);
+void BSP_Motor_PWM_Init(void);
+
 #endif

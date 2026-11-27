@@ -28,7 +28,7 @@ void Motor_SetDuty(uint8_t duty_percent)
 
 
 /* Stop motor: IN1 = LOW, IN2 = LOW */
-void Motor_Forward(uint8_t duty_percent)
+void Motor_Reverse(uint8_t duty_percent)
 {
     if (duty_percent > 100)
         duty_percent = 100;
@@ -39,7 +39,7 @@ void Motor_Forward(uint8_t duty_percent)
 }
 
 
-void Motor_Reverse(uint8_t duty_percent)
+void Motor_Forward(uint8_t duty_percent)
 {
     if (duty_percent > 100)
         duty_percent = 100;

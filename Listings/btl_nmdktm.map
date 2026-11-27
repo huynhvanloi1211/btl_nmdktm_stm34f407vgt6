@@ -241,16 +241,14 @@ Section Cross References
     bsp.o(i.BSP_Motor_PWM_Init) refers to stm32f4xx_tim.o(i.TIM_OC1PreloadConfig) for TIM_OC1PreloadConfig
     bsp.o(i.BSP_Motor_PWM_Init) refers to stm32f4xx_tim.o(i.TIM_ARRPreloadConfig) for TIM_ARRPreloadConfig
     bsp.o(i.BSP_Motor_PWM_Init) refers to stm32f4xx_tim.o(i.TIM_Cmd) for TIM_Cmd
-    motor.o(i.Motor_Forward) refers to stm32f4xx_tim.o(i.TIM_SetCompare3) for TIM_SetCompare3
-    motor.o(i.Motor_Forward) refers to motor.o(i.Motor_SetDuty) for Motor_SetDuty
-    motor.o(i.Motor_Init) refers to bsp.o(i.BSP_Motor_GPIO_Init) for BSP_Motor_GPIO_Init
-    motor.o(i.Motor_Init) refers to bsp.o(i.BSP_Motor_PWM_Init) for BSP_Motor_PWM_Init
-    motor.o(i.Motor_Init) refers to motor.o(i.Motor_Stop) for Motor_Stop
-    motor.o(i.Motor_Reverse) refers to stm32f4xx_tim.o(i.TIM_SetCompare1) for TIM_SetCompare1
-    motor.o(i.Motor_Reverse) refers to stm32f4xx_tim.o(i.TIM_SetCompare3) for TIM_SetCompare3
-    motor.o(i.Motor_SetDuty) refers to stm32f4xx_tim.o(i.TIM_SetCompare1) for TIM_SetCompare1
-    motor.o(i.Motor_Stop) refers to stm32f4xx_tim.o(i.TIM_SetCompare1) for TIM_SetCompare1
-    motor.o(i.Motor_Stop) refers to stm32f4xx_tim.o(i.TIM_SetCompare3) for TIM_SetCompare3
+    data_logger.o(i.DataLogger_Init) refers to data_logger.o(.data) for Motor_Log_Count
+    data_logger.o(i.DataLogger_Record) refers to data_logger.o(.data) for Motor_Log_Count
+    data_logger.o(i.DataLogger_Record) refers to data_logger.o(.bss) for Motor_Log_Buffer
+    delay.o(i.Delay_GetTick) refers to delay.o(.data) for system_tick
+    delay.o(i.Delay_Init) refers to system_stm32f4xx.o(i.SystemCoreClockUpdate) for SystemCoreClockUpdate
+    delay.o(i.Delay_Init) refers to system_stm32f4xx.o(.data) for SystemCoreClock
+    delay.o(i.Delay_ms) refers to delay.o(.data) for system_tick
+    delay.o(i.SysTick_Handler) refers to delay.o(.data) for system_tick
     encoder.o(i.Encoder_Init) refers to stm32f4xx_rcc.o(i.RCC_AHB1PeriphClockCmd) for RCC_AHB1PeriphClockCmd
     encoder.o(i.Encoder_Init) refers to stm32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd) for RCC_APB1PeriphClockCmd
     encoder.o(i.Encoder_Init) refers to stm32f4xx_gpio.o(i.GPIO_PinAFConfig) for GPIO_PinAFConfig
@@ -266,31 +264,92 @@ Section Cross References
     encoder.o(i.Encoder_Reset) refers to encoder.o(.data) for encoder_previous_count
     encoder.o(i.Encoder_Update) refers to stm32f4xx_tim.o(i.TIM_GetCounter) for TIM_GetCounter
     encoder.o(i.Encoder_Update) refers to encoder.o(.data) for Encoder_Count
-    data_logger.o(i.DataLogger_Init) refers to data_logger.o(.data) for Motor_Log_Count
-    data_logger.o(i.DataLogger_Record) refers to data_logger.o(.data) for Motor_Log_Count
-    data_logger.o(i.DataLogger_Record) refers to data_logger.o(.bss) for Motor_Log_Buffer
-    delay.o(i.Delay_GetTick) refers to delay.o(.data) for system_tick
-    delay.o(i.Delay_Init) refers to system_stm32f4xx.o(i.SystemCoreClockUpdate) for SystemCoreClockUpdate
-    delay.o(i.Delay_Init) refers to system_stm32f4xx.o(.data) for SystemCoreClock
-    delay.o(i.Delay_ms) refers to delay.o(.data) for system_tick
-    delay.o(i.SysTick_Handler) refers to delay.o(.data) for system_tick
-    main.o(i.Motor_Run_Log) refers to motor.o(i.Motor_Stop) for Motor_Stop
-    main.o(i.Motor_Run_Log) refers to motor.o(i.Motor_Forward) for Motor_Forward
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_rcc.o(i.RCC_AHB1PeriphClockCmd) for RCC_AHB1PeriphClockCmd
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_rcc.o(i.RCC_APB2PeriphClockCmd) for RCC_APB2PeriphClockCmd
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_gpio.o(i.GPIO_PinAFConfig) for GPIO_PinAFConfig
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_gpio.o(i.GPIO_Init) for GPIO_Init
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_tim.o(i.TIM_TimeBaseInit) for TIM_TimeBaseInit
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_tim.o(i.TIM_ICStructInit) for TIM_ICStructInit
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_tim.o(i.TIM_ICInit) for TIM_ICInit
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_tim.o(i.TIM_EncoderInterfaceConfig) for TIM_EncoderInterfaceConfig
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_tim.o(i.TIM_SetCounter) for TIM_SetCounter
+    encoder2.o(i.Encoder2_Init) refers to stm32f4xx_tim.o(i.TIM_Cmd) for TIM_Cmd
+    encoder2.o(i.Encoder2_Init) refers to encoder2.o(.data) for encoder2_previous_count
+    encoder2.o(i.Encoder2_Reset) refers to stm32f4xx_tim.o(i.TIM_SetCounter) for TIM_SetCounter
+    encoder2.o(i.Encoder2_Reset) refers to encoder2.o(.data) for encoder2_previous_count
+    encoder2.o(i.Encoder2_Update) refers to stm32f4xx_tim.o(i.TIM_GetCounter) for TIM_GetCounter
+    encoder2.o(i.Encoder2_Update) refers to encoder2.o(.data) for encoder2_previous_count
+    main.o(i.Ident_Delta) refers to encoder.o(.data) for Encoder_Delta
+    main.o(i.Ident_Drive) refers to motor.o(i.Motor_Stop) for Motor_Stop
+    main.o(i.Ident_Drive) refers to motor.o(i.Motor_Forward) for Motor_Forward
+    main.o(i.Ident_Encoder_Update) refers to encoder.o(i.Encoder_Update) for Encoder_Update
+    main.o(i.Ident_Speed_RPM) refers to encoder.o(.data) for Encoder_Speed_RPM
+    main.o(i.Ident_Stop_All) refers to motor.o(i.Motor_Stop) for Motor_Stop
+    main.o(i.Ident_Stop_All) refers to motor2.o(i.Motor2_Stop) for Motor2_Stop
+    main.o(i.Motor_Run_Log) refers to main.o(i.Ident_Stop_All) for Ident_Stop_All
+    main.o(i.Motor_Run_Log) refers to main.o(i.Ident_Drive) for Ident_Drive
     main.o(i.Motor_Run_Log) refers to delay.o(i.Delay_GetTick) for Delay_GetTick
-    main.o(i.Motor_Run_Log) refers to encoder.o(i.Encoder_Update) for Encoder_Update
+    main.o(i.Motor_Run_Log) refers to main.o(i.Ident_Encoder_Update) for Ident_Encoder_Update
+    main.o(i.Motor_Run_Log) refers to main.o(i.Ident_Speed_RPM) for Ident_Speed_RPM
+    main.o(i.Motor_Run_Log) refers to main.o(i.Ident_Delta) for Ident_Delta
     main.o(i.Motor_Run_Log) refers to data_logger.o(i.DataLogger_Record) for DataLogger_Record
     main.o(i.Motor_Run_Log) refers to data_logger.o(.data) for Motor_Log_Finished
     main.o(i.Motor_Run_Log) refers to main.o(.data) for next_tick
-    main.o(i.Motor_Run_Log) refers to encoder.o(.data) for Encoder_Speed_RPM
     main.o(i.main) refers to delay.o(i.Delay_Init) for Delay_Init
     main.o(i.main) refers to motor.o(i.Motor_Init) for Motor_Init
+    main.o(i.main) refers to motor2.o(i.Motor2_Init) for Motor2_Init
     main.o(i.main) refers to encoder.o(i.Encoder_Init) for Encoder_Init
+    main.o(i.main) refers to encoder2.o(i.Encoder2_Init) for Encoder2_Init
     main.o(i.main) refers to data_logger.o(i.DataLogger_Init) for DataLogger_Init
     main.o(i.main) refers to delay.o(i.Delay_GetTick) for Delay_GetTick
     main.o(i.main) refers to main.o(i.Motor_Run_Log) for Motor_Run_Log
-    main.o(i.main) refers to motor.o(i.Motor_Stop) for Motor_Stop
+    main.o(i.main) refers to main.o(i.Ident_Stop_All) for Ident_Stop_All
     main.o(i.main) refers to main.o(.data) for next_tick
+    main.o(i.main) refers to main.o(.constdata) for duty_levels
     main.o(i.main) refers to data_logger.o(.data) for Motor_Log_Finished
+    motor.o(i.Motor_Forward) refers to stm32f4xx_tim.o(i.TIM_SetCompare1) for TIM_SetCompare1
+    motor.o(i.Motor_Forward) refers to stm32f4xx_tim.o(i.TIM_SetCompare3) for TIM_SetCompare3
+    motor.o(i.Motor_Init) refers to bsp.o(i.BSP_Motor_GPIO_Init) for BSP_Motor_GPIO_Init
+    motor.o(i.Motor_Init) refers to bsp.o(i.BSP_Motor_PWM_Init) for BSP_Motor_PWM_Init
+    motor.o(i.Motor_Init) refers to motor.o(i.Motor_Stop) for Motor_Stop
+    motor.o(i.Motor_Reverse) refers to stm32f4xx_tim.o(i.TIM_SetCompare3) for TIM_SetCompare3
+    motor.o(i.Motor_Reverse) refers to motor.o(i.Motor_SetDuty) for Motor_SetDuty
+    motor.o(i.Motor_SetDuty) refers to stm32f4xx_tim.o(i.TIM_SetCompare1) for TIM_SetCompare1
+    motor.o(i.Motor_Stop) refers to stm32f4xx_tim.o(i.TIM_SetCompare1) for TIM_SetCompare1
+    motor.o(i.Motor_Stop) refers to stm32f4xx_tim.o(i.TIM_SetCompare3) for TIM_SetCompare3
+    motor2.o(i.Motor2_Forward) refers to stm32f4xx_tim.o(i.TIM_SetCompare4) for TIM_SetCompare4
+    motor2.o(i.Motor2_Forward) refers to motor2.o(i.duty_to_compare) for duty_to_compare
+    motor2.o(i.Motor2_Forward) refers to stm32f4xx_tim.o(i.TIM_SetCompare3) for TIM_SetCompare3
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_rcc.o(i.RCC_AHB1PeriphClockCmd) for RCC_AHB1PeriphClockCmd
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd) for RCC_APB1PeriphClockCmd
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_gpio.o(i.GPIO_PinAFConfig) for GPIO_PinAFConfig
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_gpio.o(i.GPIO_Init) for GPIO_Init
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_tim.o(i.TIM_TimeBaseInit) for TIM_TimeBaseInit
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_tim.o(i.TIM_OCStructInit) for TIM_OCStructInit
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_tim.o(i.TIM_OC3Init) for TIM_OC3Init
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_tim.o(i.TIM_OC4Init) for TIM_OC4Init
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_tim.o(i.TIM_OC3PreloadConfig) for TIM_OC3PreloadConfig
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_tim.o(i.TIM_OC4PreloadConfig) for TIM_OC4PreloadConfig
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_tim.o(i.TIM_ARRPreloadConfig) for TIM_ARRPreloadConfig
+    motor2.o(i.Motor2_Init) refers to stm32f4xx_tim.o(i.TIM_Cmd) for TIM_Cmd
+    motor2.o(i.Motor2_Init) refers to motor2.o(i.Motor2_Stop) for Motor2_Stop
+    motor2.o(i.Motor2_Reverse) refers to stm32f4xx_tim.o(i.TIM_SetCompare3) for TIM_SetCompare3
+    motor2.o(i.Motor2_Reverse) refers to motor2.o(i.duty_to_compare) for duty_to_compare
+    motor2.o(i.Motor2_Reverse) refers to stm32f4xx_tim.o(i.TIM_SetCompare4) for TIM_SetCompare4
+    motor2.o(i.Motor2_Stop) refers to stm32f4xx_tim.o(i.TIM_SetCompare3) for TIM_SetCompare3
+    motor2.o(i.Motor2_Stop) refers to stm32f4xx_tim.o(i.TIM_SetCompare4) for TIM_SetCompare4
+    ultrasonic.o(i.Ultrasonic_Init) refers to stm32f4xx_rcc.o(i.RCC_AHB1PeriphClockCmd) for RCC_AHB1PeriphClockCmd
+    ultrasonic.o(i.Ultrasonic_Init) refers to stm32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd) for RCC_APB1PeriphClockCmd
+    ultrasonic.o(i.Ultrasonic_Init) refers to stm32f4xx_gpio.o(i.GPIO_Init) for GPIO_Init
+    ultrasonic.o(i.Ultrasonic_Init) refers to stm32f4xx_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
+    ultrasonic.o(i.Ultrasonic_Init) refers to stm32f4xx_tim.o(i.TIM_TimeBaseInit) for TIM_TimeBaseInit
+    ultrasonic.o(i.Ultrasonic_Init) refers to stm32f4xx_tim.o(i.TIM_Cmd) for TIM_Cmd
+    ultrasonic.o(i.Ultrasonic_Measure_mm_Blocking) refers to stm32f4xx_gpio.o(i.GPIO_SetBits) for GPIO_SetBits
+    ultrasonic.o(i.Ultrasonic_Measure_mm_Blocking) refers to ultrasonic.o(i.wait_us) for wait_us
+    ultrasonic.o(i.Ultrasonic_Measure_mm_Blocking) refers to stm32f4xx_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
+    ultrasonic.o(i.Ultrasonic_Measure_mm_Blocking) refers to stm32f4xx_tim.o(i.TIM_GetCounter) for TIM_GetCounter
+    ultrasonic.o(i.Ultrasonic_Measure_mm_Blocking) refers to stm32f4xx_gpio.o(i.GPIO_ReadInputDataBit) for GPIO_ReadInputDataBit
+    ultrasonic.o(i.wait_us) refers to stm32f4xx_tim.o(i.TIM_GetCounter) for TIM_GetCounter
     __main.o(!!!main) refers to __rtentry.o(.ARM.Collect$$rtentry$$00000000) for __rt_entry
     __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) for __rt_entry_li
     __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) for __rt_entry_main
@@ -870,7 +929,6 @@ Removing Unused input sections from the image.
     Removing stm32f4xx_rcc.o(i.RCC_AHB3PeriphResetCmd), (32 bytes).
     Removing stm32f4xx_rcc.o(i.RCC_APB1PeriphClockLPModeCmd), (32 bytes).
     Removing stm32f4xx_rcc.o(i.RCC_APB1PeriphResetCmd), (32 bytes).
-    Removing stm32f4xx_rcc.o(i.RCC_APB2PeriphClockCmd), (32 bytes).
     Removing stm32f4xx_rcc.o(i.RCC_APB2PeriphClockLPModeCmd), (32 bytes).
     Removing stm32f4xx_rcc.o(i.RCC_APB2PeriphResetCmd), (32 bytes).
     Removing stm32f4xx_rcc.o(i.RCC_AdjustHSICalibrationValue), (24 bytes).
@@ -1134,10 +1192,7 @@ Removing Unused input sections from the image.
     Removing stm32f4xx_tim.o(i.TIM_OC3NPolarityConfig), (26 bytes).
     Removing stm32f4xx_tim.o(i.TIM_OC3PolarityConfig), (26 bytes).
     Removing stm32f4xx_tim.o(i.TIM_OC4FastConfig), (26 bytes).
-    Removing stm32f4xx_tim.o(i.TIM_OC4Init), (120 bytes).
     Removing stm32f4xx_tim.o(i.TIM_OC4PolarityConfig), (26 bytes).
-    Removing stm32f4xx_tim.o(i.TIM_OC4PreloadConfig), (26 bytes).
-    Removing stm32f4xx_tim.o(i.TIM_OCStructInit), (20 bytes).
     Removing stm32f4xx_tim.o(i.TIM_PWMIConfig), (124 bytes).
     Removing stm32f4xx_tim.o(i.TIM_PrescalerConfig), (6 bytes).
     Removing stm32f4xx_tim.o(i.TIM_RemapConfig), (6 bytes).
@@ -1153,7 +1208,6 @@ Removing Unused input sections from the image.
     Removing stm32f4xx_tim.o(i.TIM_SetAutoreload), (4 bytes).
     Removing stm32f4xx_tim.o(i.TIM_SetClockDivision), (18 bytes).
     Removing stm32f4xx_tim.o(i.TIM_SetCompare2), (4 bytes).
-    Removing stm32f4xx_tim.o(i.TIM_SetCompare4), (4 bytes).
     Removing stm32f4xx_tim.o(i.TIM_TIxExternalClockConfig), (62 bytes).
     Removing stm32f4xx_tim.o(i.TIM_TimeBaseStructInit), (18 bytes).
     Removing stm32f4xx_tim.o(i.TIM_UpdateDisableConfig), (24 bytes).
@@ -1210,14 +1264,6 @@ Removing Unused input sections from the image.
     Removing bsp.o(.rev16_text), (4 bytes).
     Removing bsp.o(.revsh_text), (4 bytes).
     Removing bsp.o(.rrx_text), (6 bytes).
-    Removing motor.o(.rev16_text), (4 bytes).
-    Removing motor.o(.revsh_text), (4 bytes).
-    Removing motor.o(.rrx_text), (6 bytes).
-    Removing motor.o(i.Motor_Reverse), (44 bytes).
-    Removing encoder.o(.rev16_text), (4 bytes).
-    Removing encoder.o(.revsh_text), (4 bytes).
-    Removing encoder.o(.rrx_text), (6 bytes).
-    Removing encoder.o(i.Encoder_Reset), (152 bytes).
     Removing data_logger.o(.rev16_text), (4 bytes).
     Removing data_logger.o(.revsh_text), (4 bytes).
     Removing data_logger.o(.rrx_text), (6 bytes).
@@ -1225,11 +1271,43 @@ Removing Unused input sections from the image.
     Removing delay.o(.revsh_text), (4 bytes).
     Removing delay.o(.rrx_text), (6 bytes).
     Removing delay.o(i.Delay_ms), (24 bytes).
+    Removing encoder.o(.rev16_text), (4 bytes).
+    Removing encoder.o(.revsh_text), (4 bytes).
+    Removing encoder.o(.rrx_text), (6 bytes).
+    Removing encoder.o(i.Encoder_Reset), (152 bytes).
+    Removing encoder2.o(.rev16_text), (4 bytes).
+    Removing encoder2.o(.revsh_text), (4 bytes).
+    Removing encoder2.o(.rrx_text), (6 bytes).
+    Removing encoder2.o(i.Encoder2_Reset), (68 bytes).
+    Removing encoder2.o(i.Encoder2_Update), (96 bytes).
     Removing main.o(.rev16_text), (4 bytes).
     Removing main.o(.revsh_text), (4 bytes).
     Removing main.o(.rrx_text), (6 bytes).
+    Removing motor.o(.rev16_text), (4 bytes).
+    Removing motor.o(.revsh_text), (4 bytes).
+    Removing motor.o(.rrx_text), (6 bytes).
+    Removing motor.o(i.Motor_Reverse), (32 bytes).
+    Removing motor.o(i.Motor_SetDuty), (36 bytes).
+    Removing motor2.o(.rev16_text), (4 bytes).
+    Removing motor2.o(.revsh_text), (4 bytes).
+    Removing motor2.o(.rrx_text), (6 bytes).
+    Removing motor2.o(i.Motor2_Forward), (36 bytes).
+    Removing motor2.o(i.Motor2_Reverse), (36 bytes).
+    Removing motor2.o(i.duty_to_compare), (22 bytes).
+    Removing pid.o(.rev16_text), (4 bytes).
+    Removing pid.o(.revsh_text), (4 bytes).
+    Removing pid.o(.rrx_text), (6 bytes).
+    Removing pid.o(i.PI_Init), (36 bytes).
+    Removing pid.o(i.PI_Reset), (16 bytes).
+    Removing pid.o(i.PI_Update), (170 bytes).
+    Removing ultrasonic.o(.rev16_text), (4 bytes).
+    Removing ultrasonic.o(.revsh_text), (4 bytes).
+    Removing ultrasonic.o(.rrx_text), (6 bytes).
+    Removing ultrasonic.o(i.Ultrasonic_Init), (144 bytes).
+    Removing ultrasonic.o(i.Ultrasonic_Measure_mm_Blocking), (148 bytes).
+    Removing ultrasonic.o(i.wait_us), (32 bytes).
 
-832 unused section(s) (total 35314 bytes) removed from the image.
+851 unused section(s) (total 35996 bytes) removed from the image.
 
 ==============================================================================
 
@@ -1239,51 +1317,51 @@ Image Symbol Table
 
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
     ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_zi.o ABSOLUTE
     ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_copy.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
     ../clib/angel/scatter.s                  0x00000000   Number         0  __scatter.o ABSOLUTE
     ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  libspace.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
-    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_wrch.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
+    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
     ../clib/heapalloc.c                      0x00000000   Number         0  hrguard.o ABSOLUTE
     ../clib/heapaux.c                        0x00000000   Number         0  heapauxi.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libshutdown2.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libinit2.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libshutdown2.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
     ../clib/signal.s                         0x00000000   Number         0  defsig.o ABSOLUTE
     ../clib/stdlib.c                         0x00000000   Number         0  exit.o ABSOLUTE
     ../fplib/fpinit.s                        0x00000000   Number         0  fpinit.o ABSOLUTE
@@ -1296,10 +1374,16 @@ Image Symbol Table
     delay.c                                  0x00000000   Number         0  delay.o ABSOLUTE
     encoder.c                                0x00000000   Number         0  encoder.o ABSOLUTE
     encoder.c                                0x00000000   Number         0  encoder.o ABSOLUTE
+    encoder2.c                               0x00000000   Number         0  encoder2.o ABSOLUTE
+    encoder2.c                               0x00000000   Number         0  encoder2.o ABSOLUTE
     main.c                                   0x00000000   Number         0  main.o ABSOLUTE
     main.c                                   0x00000000   Number         0  main.o ABSOLUTE
     motor.c                                  0x00000000   Number         0  motor.o ABSOLUTE
     motor.c                                  0x00000000   Number         0  motor.o ABSOLUTE
+    motor2.c                                 0x00000000   Number         0  motor2.o ABSOLUTE
+    motor2.c                                 0x00000000   Number         0  motor2.o ABSOLUTE
+    pid.c                                    0x00000000   Number         0  pid.o ABSOLUTE
+    pid.c                                    0x00000000   Number         0  pid.o ABSOLUTE
     startup\\stm32f4xx_it.c                  0x00000000   Number         0  stm32f4xx_it.o ABSOLUTE
     startup\\system_stm32f4xx.c              0x00000000   Number         0  system_stm32f4xx.o ABSOLUTE
     startup\startup_stm32f40xx.s             0x00000000   Number         0  startup_stm32f40xx.o ABSOLUTE
@@ -1389,6 +1473,8 @@ Image Symbol Table
     stm_lib\stm32f4xx_tim.c                  0x00000000   Number         0  stm32f4xx_tim.o ABSOLUTE
     stm_lib\stm32f4xx_usart.c                0x00000000   Number         0  stm32f4xx_usart.o ABSOLUTE
     stm_lib\stm32f4xx_wwdg.c                 0x00000000   Number         0  stm32f4xx_wwdg.o ABSOLUTE
+    ultrasonic.c                             0x00000000   Number         0  ultrasonic.o ABSOLUTE
+    ultrasonic.c                             0x00000000   Number         0  ultrasonic.o ABSOLUTE
     RESET                                    0x08000000   Section      392  startup_stm32f40xx.o(RESET)
     !!!main                                  0x08000188   Section        8  __main.o(!!!main)
     !!!scatter                               0x08000190   Section       52  __scatter.o(!!!scatter)
@@ -1452,73 +1538,94 @@ Image Symbol Table
     i.DebugMon_Handler                       0x08000460   Section        0  stm32f4xx_it.o(i.DebugMon_Handler)
     i.Delay_GetTick                          0x08000464   Section        0  delay.o(i.Delay_GetTick)
     i.Delay_Init                             0x08000470   Section        0  delay.o(i.Delay_Init)
-    i.Encoder_Init                           0x080004d4   Section        0  encoder.o(i.Encoder_Init)
-    i.Encoder_Update                         0x08000634   Section        0  encoder.o(i.Encoder_Update)
-    i.GPIO_Init                              0x08000790   Section        0  stm32f4xx_gpio.o(i.GPIO_Init)
-    i.GPIO_PinAFConfig                       0x08000820   Section        0  stm32f4xx_gpio.o(i.GPIO_PinAFConfig)
-    i.HardFault_Handler                      0x08000866   Section        0  stm32f4xx_it.o(i.HardFault_Handler)
-    i.MemManage_Handler                      0x0800086a   Section        0  stm32f4xx_it.o(i.MemManage_Handler)
-    i.Motor_Forward                          0x08000870   Section        0  motor.o(i.Motor_Forward)
-    i.Motor_Init                             0x08000890   Section        0  motor.o(i.Motor_Init)
-    i.Motor_Run_Log                          0x080008a0   Section        0  main.o(i.Motor_Run_Log)
-    i.Motor_SetDuty                          0x0800092c   Section        0  motor.o(i.Motor_SetDuty)
-    i.Motor_Stop                             0x08000950   Section        0  motor.o(i.Motor_Stop)
-    i.NMI_Handler                            0x08000968   Section        0  stm32f4xx_it.o(i.NMI_Handler)
-    i.PendSV_Handler                         0x0800096a   Section        0  stm32f4xx_it.o(i.PendSV_Handler)
-    i.RCC_AHB1PeriphClockCmd                 0x0800096c   Section        0  stm32f4xx_rcc.o(i.RCC_AHB1PeriphClockCmd)
-    i.RCC_APB1PeriphClockCmd                 0x0800098c   Section        0  stm32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd)
-    i.SVC_Handler                            0x080009ac   Section        0  stm32f4xx_it.o(i.SVC_Handler)
-    i.SetSysClock                            0x080009b0   Section        0  system_stm32f4xx.o(i.SetSysClock)
-    SetSysClock                              0x080009b1   Thumb Code   220  system_stm32f4xx.o(i.SetSysClock)
-    i.SysTick_Handler                        0x08000a9c   Section        0  delay.o(i.SysTick_Handler)
-    i.SystemCoreClockUpdate                  0x08000aac   Section        0  system_stm32f4xx.o(i.SystemCoreClockUpdate)
-    i.SystemInit                             0x08000b6c   Section        0  system_stm32f4xx.o(i.SystemInit)
-    i.TI1_Config                             0x08000bd4   Section        0  stm32f4xx_tim.o(i.TI1_Config)
-    TI1_Config                               0x08000bd5   Thumb Code    58  stm32f4xx_tim.o(i.TI1_Config)
-    i.TI2_Config                             0x08000c0e   Section        0  stm32f4xx_tim.o(i.TI2_Config)
-    TI2_Config                               0x08000c0f   Thumb Code    80  stm32f4xx_tim.o(i.TI2_Config)
-    i.TI3_Config                             0x08000c5e   Section        0  stm32f4xx_tim.o(i.TI3_Config)
-    TI3_Config                               0x08000c5f   Thumb Code    72  stm32f4xx_tim.o(i.TI3_Config)
-    i.TI4_Config                             0x08000ca6   Section        0  stm32f4xx_tim.o(i.TI4_Config)
-    TI4_Config                               0x08000ca7   Thumb Code    80  stm32f4xx_tim.o(i.TI4_Config)
-    i.TIM_ARRPreloadConfig                   0x08000cf6   Section        0  stm32f4xx_tim.o(i.TIM_ARRPreloadConfig)
-    i.TIM_Cmd                                0x08000d0e   Section        0  stm32f4xx_tim.o(i.TIM_Cmd)
-    i.TIM_EncoderInterfaceConfig             0x08000d26   Section        0  stm32f4xx_tim.o(i.TIM_EncoderInterfaceConfig)
-    i.TIM_GetCounter                         0x08000d68   Section        0  stm32f4xx_tim.o(i.TIM_GetCounter)
-    i.TIM_ICInit                             0x08000d6e   Section        0  stm32f4xx_tim.o(i.TIM_ICInit)
-    i.TIM_ICStructInit                       0x08000ddc   Section        0  stm32f4xx_tim.o(i.TIM_ICStructInit)
-    i.TIM_OC1Init                            0x08000df0   Section        0  stm32f4xx_tim.o(i.TIM_OC1Init)
-    i.TIM_OC1PreloadConfig                   0x08000e6c   Section        0  stm32f4xx_tim.o(i.TIM_OC1PreloadConfig)
-    i.TIM_OC3Init                            0x08000e80   Section        0  stm32f4xx_tim.o(i.TIM_OC3Init)
-    i.TIM_OC3PreloadConfig                   0x08000f20   Section        0  stm32f4xx_tim.o(i.TIM_OC3PreloadConfig)
-    i.TIM_SetCompare1                        0x08000f32   Section        0  stm32f4xx_tim.o(i.TIM_SetCompare1)
-    i.TIM_SetCompare3                        0x08000f36   Section        0  stm32f4xx_tim.o(i.TIM_SetCompare3)
-    i.TIM_SetCounter                         0x08000f3a   Section        0  stm32f4xx_tim.o(i.TIM_SetCounter)
-    i.TIM_SetIC1Prescaler                    0x08000f3e   Section        0  stm32f4xx_tim.o(i.TIM_SetIC1Prescaler)
-    i.TIM_SetIC2Prescaler                    0x08000f50   Section        0  stm32f4xx_tim.o(i.TIM_SetIC2Prescaler)
-    i.TIM_SetIC3Prescaler                    0x08000f6a   Section        0  stm32f4xx_tim.o(i.TIM_SetIC3Prescaler)
-    i.TIM_SetIC4Prescaler                    0x08000f7c   Section        0  stm32f4xx_tim.o(i.TIM_SetIC4Prescaler)
-    i.TIM_TimeBaseInit                       0x08000f98   Section        0  stm32f4xx_tim.o(i.TIM_TimeBaseInit)
-    i.UsageFault_Handler                     0x0800101c   Section        0  stm32f4xx_it.o(i.UsageFault_Handler)
-    i.main                                   0x08001020   Section        0  main.o(i.main)
-    x$fpl$fpinit                             0x08001098   Section       10  fpinit.o(x$fpl$fpinit)
-    $v0                                      0x08001098   Number         0  fpinit.o(x$fpl$fpinit)
+    i.Encoder2_Init                          0x080004d4   Section        0  encoder2.o(i.Encoder2_Init)
+    i.Encoder_Init                           0x080005d4   Section        0  encoder.o(i.Encoder_Init)
+    i.Encoder_Update                         0x08000734   Section        0  encoder.o(i.Encoder_Update)
+    i.GPIO_Init                              0x08000890   Section        0  stm32f4xx_gpio.o(i.GPIO_Init)
+    i.GPIO_PinAFConfig                       0x08000920   Section        0  stm32f4xx_gpio.o(i.GPIO_PinAFConfig)
+    i.HardFault_Handler                      0x08000966   Section        0  stm32f4xx_it.o(i.HardFault_Handler)
+    i.Ident_Delta                            0x0800096c   Section        0  main.o(i.Ident_Delta)
+    Ident_Delta                              0x0800096d   Thumb Code     6  main.o(i.Ident_Delta)
+    i.Ident_Drive                            0x08000978   Section        0  main.o(i.Ident_Drive)
+    Ident_Drive                              0x08000979   Thumb Code    22  main.o(i.Ident_Drive)
+    i.Ident_Encoder_Update                   0x0800098e   Section        0  main.o(i.Ident_Encoder_Update)
+    Ident_Encoder_Update                     0x0800098f   Thumb Code     8  main.o(i.Ident_Encoder_Update)
+    i.Ident_Speed_RPM                        0x08000998   Section        0  main.o(i.Ident_Speed_RPM)
+    Ident_Speed_RPM                          0x08000999   Thumb Code     8  main.o(i.Ident_Speed_RPM)
+    i.Ident_Stop_All                         0x080009a4   Section        0  main.o(i.Ident_Stop_All)
+    Ident_Stop_All                           0x080009a5   Thumb Code    12  main.o(i.Ident_Stop_All)
+    i.MemManage_Handler                      0x080009b0   Section        0  stm32f4xx_it.o(i.MemManage_Handler)
+    i.Motor2_Init                            0x080009b4   Section        0  motor2.o(i.Motor2_Init)
+    i.Motor2_Stop                            0x08000a80   Section        0  motor2.o(i.Motor2_Stop)
+    i.Motor_Forward                          0x08000a98   Section        0  motor.o(i.Motor_Forward)
+    i.Motor_Init                             0x08000ac4   Section        0  motor.o(i.Motor_Init)
+    i.Motor_Run_Log                          0x08000ad4   Section        0  main.o(i.Motor_Run_Log)
+    i.Motor_Stop                             0x08000b68   Section        0  motor.o(i.Motor_Stop)
+    i.NMI_Handler                            0x08000b80   Section        0  stm32f4xx_it.o(i.NMI_Handler)
+    i.PendSV_Handler                         0x08000b82   Section        0  stm32f4xx_it.o(i.PendSV_Handler)
+    i.RCC_AHB1PeriphClockCmd                 0x08000b84   Section        0  stm32f4xx_rcc.o(i.RCC_AHB1PeriphClockCmd)
+    i.RCC_APB1PeriphClockCmd                 0x08000ba4   Section        0  stm32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd)
+    i.RCC_APB2PeriphClockCmd                 0x08000bc4   Section        0  stm32f4xx_rcc.o(i.RCC_APB2PeriphClockCmd)
+    i.SVC_Handler                            0x08000be4   Section        0  stm32f4xx_it.o(i.SVC_Handler)
+    i.SetSysClock                            0x08000be8   Section        0  system_stm32f4xx.o(i.SetSysClock)
+    SetSysClock                              0x08000be9   Thumb Code   220  system_stm32f4xx.o(i.SetSysClock)
+    i.SysTick_Handler                        0x08000cd4   Section        0  delay.o(i.SysTick_Handler)
+    i.SystemCoreClockUpdate                  0x08000ce4   Section        0  system_stm32f4xx.o(i.SystemCoreClockUpdate)
+    i.SystemInit                             0x08000da4   Section        0  system_stm32f4xx.o(i.SystemInit)
+    i.TI1_Config                             0x08000e0c   Section        0  stm32f4xx_tim.o(i.TI1_Config)
+    TI1_Config                               0x08000e0d   Thumb Code    58  stm32f4xx_tim.o(i.TI1_Config)
+    i.TI2_Config                             0x08000e46   Section        0  stm32f4xx_tim.o(i.TI2_Config)
+    TI2_Config                               0x08000e47   Thumb Code    80  stm32f4xx_tim.o(i.TI2_Config)
+    i.TI3_Config                             0x08000e96   Section        0  stm32f4xx_tim.o(i.TI3_Config)
+    TI3_Config                               0x08000e97   Thumb Code    72  stm32f4xx_tim.o(i.TI3_Config)
+    i.TI4_Config                             0x08000ede   Section        0  stm32f4xx_tim.o(i.TI4_Config)
+    TI4_Config                               0x08000edf   Thumb Code    80  stm32f4xx_tim.o(i.TI4_Config)
+    i.TIM_ARRPreloadConfig                   0x08000f2e   Section        0  stm32f4xx_tim.o(i.TIM_ARRPreloadConfig)
+    i.TIM_Cmd                                0x08000f46   Section        0  stm32f4xx_tim.o(i.TIM_Cmd)
+    i.TIM_EncoderInterfaceConfig             0x08000f5e   Section        0  stm32f4xx_tim.o(i.TIM_EncoderInterfaceConfig)
+    i.TIM_GetCounter                         0x08000fa0   Section        0  stm32f4xx_tim.o(i.TIM_GetCounter)
+    i.TIM_ICInit                             0x08000fa6   Section        0  stm32f4xx_tim.o(i.TIM_ICInit)
+    i.TIM_ICStructInit                       0x08001014   Section        0  stm32f4xx_tim.o(i.TIM_ICStructInit)
+    i.TIM_OC1Init                            0x08001028   Section        0  stm32f4xx_tim.o(i.TIM_OC1Init)
+    i.TIM_OC1PreloadConfig                   0x080010a4   Section        0  stm32f4xx_tim.o(i.TIM_OC1PreloadConfig)
+    i.TIM_OC3Init                            0x080010b8   Section        0  stm32f4xx_tim.o(i.TIM_OC3Init)
+    i.TIM_OC3PreloadConfig                   0x08001158   Section        0  stm32f4xx_tim.o(i.TIM_OC3PreloadConfig)
+    i.TIM_OC4Init                            0x0800116c   Section        0  stm32f4xx_tim.o(i.TIM_OC4Init)
+    i.TIM_OC4PreloadConfig                   0x080011e4   Section        0  stm32f4xx_tim.o(i.TIM_OC4PreloadConfig)
+    i.TIM_OCStructInit                       0x080011fe   Section        0  stm32f4xx_tim.o(i.TIM_OCStructInit)
+    i.TIM_SetCompare1                        0x08001212   Section        0  stm32f4xx_tim.o(i.TIM_SetCompare1)
+    i.TIM_SetCompare3                        0x08001216   Section        0  stm32f4xx_tim.o(i.TIM_SetCompare3)
+    i.TIM_SetCompare4                        0x0800121a   Section        0  stm32f4xx_tim.o(i.TIM_SetCompare4)
+    i.TIM_SetCounter                         0x0800121e   Section        0  stm32f4xx_tim.o(i.TIM_SetCounter)
+    i.TIM_SetIC1Prescaler                    0x08001222   Section        0  stm32f4xx_tim.o(i.TIM_SetIC1Prescaler)
+    i.TIM_SetIC2Prescaler                    0x08001234   Section        0  stm32f4xx_tim.o(i.TIM_SetIC2Prescaler)
+    i.TIM_SetIC3Prescaler                    0x0800124e   Section        0  stm32f4xx_tim.o(i.TIM_SetIC3Prescaler)
+    i.TIM_SetIC4Prescaler                    0x08001260   Section        0  stm32f4xx_tim.o(i.TIM_SetIC4Prescaler)
+    i.TIM_TimeBaseInit                       0x0800127c   Section        0  stm32f4xx_tim.o(i.TIM_TimeBaseInit)
+    i.UsageFault_Handler                     0x08001300   Section        0  stm32f4xx_it.o(i.UsageFault_Handler)
+    i.main                                   0x08001304   Section        0  main.o(i.main)
+    x$fpl$fpinit                             0x0800136c   Section       10  fpinit.o(x$fpl$fpinit)
+    $v0                                      0x0800136c   Number         0  fpinit.o(x$fpl$fpinit)
+    .constdata                               0x08001376   Section       10  main.o(.constdata)
+    duty_levels                              0x08001376   Data          10  main.o(.constdata)
     .data                                    0x20000000   Section       20  system_stm32f4xx.o(.data)
-    .data                                    0x20000014   Section       44  encoder.o(.data)
-    encoder_previous_count                   0x2000003c   Data           4  encoder.o(.data)
-    .data                                    0x20000040   Section        5  data_logger.o(.data)
-    .data                                    0x20000048   Section        4  delay.o(.data)
-    system_tick                              0x20000048   Data           4  delay.o(.data)
-    .data                                    0x2000004c   Section        8  main.o(.data)
-    log_time_ms                              0x2000004c   Data           4  main.o(.data)
-    next_tick                                0x20000050   Data           4  main.o(.data)
-    .bss                                     0x20000054   Section    16000  data_logger.o(.bss)
-    .bss                                     0x20003ed4   Section       96  libspace.o(.bss)
-    HEAP                                     0x20003f38   Section      512  startup_stm32f40xx.o(HEAP)
-    Heap_Mem                                 0x20003f38   Data         512  startup_stm32f40xx.o(HEAP)
-    STACK                                    0x20004138   Section     1024  startup_stm32f40xx.o(STACK)
-    Stack_Mem                                0x20004138   Data        1024  startup_stm32f40xx.o(STACK)
-    __initial_sp                             0x20004538   Data           0  startup_stm32f40xx.o(STACK)
+    .data                                    0x20000014   Section        5  data_logger.o(.data)
+    .data                                    0x2000001c   Section        4  delay.o(.data)
+    system_tick                              0x2000001c   Data           4  delay.o(.data)
+    .data                                    0x20000020   Section       44  encoder.o(.data)
+    encoder_previous_count                   0x20000048   Data           4  encoder.o(.data)
+    .data                                    0x2000004c   Section       14  encoder2.o(.data)
+    encoder2_previous_count                  0x20000058   Data           2  encoder2.o(.data)
+    .data                                    0x2000005c   Section        8  main.o(.data)
+    log_time_ms                              0x2000005c   Data           4  main.o(.data)
+    next_tick                                0x20000060   Data           4  main.o(.data)
+    .bss                                     0x20000064   Section    32000  data_logger.o(.bss)
+    .bss                                     0x20007d64   Section       96  libspace.o(.bss)
+    HEAP                                     0x20007dc8   Section      512  startup_stm32f40xx.o(HEAP)
+    Heap_Mem                                 0x20007dc8   Data         512  startup_stm32f40xx.o(HEAP)
+    STACK                                    0x20007fc8   Section     1024  startup_stm32f40xx.o(STACK)
+    Stack_Mem                                0x20007fc8   Data        1024  startup_stm32f40xx.o(STACK)
+    __initial_sp                             0x200083c8   Data           0  startup_stm32f40xx.o(STACK)
 
     Global Symbols
 
@@ -1709,67 +1816,77 @@ Image Symbol Table
     DebugMon_Handler                         0x08000461   Thumb Code     2  stm32f4xx_it.o(i.DebugMon_Handler)
     Delay_GetTick                            0x08000465   Thumb Code     6  delay.o(i.Delay_GetTick)
     Delay_Init                               0x08000471   Thumb Code    86  delay.o(i.Delay_Init)
-    Encoder_Init                             0x080004d5   Thumb Code   298  encoder.o(i.Encoder_Init)
-    Encoder_Update                           0x08000635   Thumb Code   276  encoder.o(i.Encoder_Update)
-    GPIO_Init                                0x08000791   Thumb Code   144  stm32f4xx_gpio.o(i.GPIO_Init)
-    GPIO_PinAFConfig                         0x08000821   Thumb Code    70  stm32f4xx_gpio.o(i.GPIO_PinAFConfig)
-    HardFault_Handler                        0x08000867   Thumb Code     4  stm32f4xx_it.o(i.HardFault_Handler)
-    MemManage_Handler                        0x0800086b   Thumb Code     4  stm32f4xx_it.o(i.MemManage_Handler)
-    Motor_Forward                            0x08000871   Thumb Code    26  motor.o(i.Motor_Forward)
-    Motor_Init                               0x08000891   Thumb Code    16  motor.o(i.Motor_Init)
-    Motor_Run_Log                            0x080008a1   Thumb Code   120  main.o(i.Motor_Run_Log)
-    Motor_SetDuty                            0x0800092d   Thumb Code    32  motor.o(i.Motor_SetDuty)
-    Motor_Stop                               0x08000951   Thumb Code    20  motor.o(i.Motor_Stop)
-    NMI_Handler                              0x08000969   Thumb Code     2  stm32f4xx_it.o(i.NMI_Handler)
-    PendSV_Handler                           0x0800096b   Thumb Code     2  stm32f4xx_it.o(i.PendSV_Handler)
-    RCC_AHB1PeriphClockCmd                   0x0800096d   Thumb Code    26  stm32f4xx_rcc.o(i.RCC_AHB1PeriphClockCmd)
-    RCC_APB1PeriphClockCmd                   0x0800098d   Thumb Code    26  stm32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd)
-    SVC_Handler                              0x080009ad   Thumb Code     2  stm32f4xx_it.o(i.SVC_Handler)
-    SysTick_Handler                          0x08000a9d   Thumb Code    12  delay.o(i.SysTick_Handler)
-    SystemCoreClockUpdate                    0x08000aad   Thumb Code   170  system_stm32f4xx.o(i.SystemCoreClockUpdate)
-    SystemInit                               0x08000b6d   Thumb Code    88  system_stm32f4xx.o(i.SystemInit)
-    TIM_ARRPreloadConfig                     0x08000cf7   Thumb Code    24  stm32f4xx_tim.o(i.TIM_ARRPreloadConfig)
-    TIM_Cmd                                  0x08000d0f   Thumb Code    24  stm32f4xx_tim.o(i.TIM_Cmd)
-    TIM_EncoderInterfaceConfig               0x08000d27   Thumb Code    66  stm32f4xx_tim.o(i.TIM_EncoderInterfaceConfig)
-    TIM_GetCounter                           0x08000d69   Thumb Code     6  stm32f4xx_tim.o(i.TIM_GetCounter)
-    TIM_ICInit                               0x08000d6f   Thumb Code   110  stm32f4xx_tim.o(i.TIM_ICInit)
-    TIM_ICStructInit                         0x08000ddd   Thumb Code    18  stm32f4xx_tim.o(i.TIM_ICStructInit)
-    TIM_OC1Init                              0x08000df1   Thumb Code   114  stm32f4xx_tim.o(i.TIM_OC1Init)
-    TIM_OC1PreloadConfig                     0x08000e6d   Thumb Code    18  stm32f4xx_tim.o(i.TIM_OC1PreloadConfig)
-    TIM_OC3Init                              0x08000e81   Thumb Code   150  stm32f4xx_tim.o(i.TIM_OC3Init)
-    TIM_OC3PreloadConfig                     0x08000f21   Thumb Code    18  stm32f4xx_tim.o(i.TIM_OC3PreloadConfig)
-    TIM_SetCompare1                          0x08000f33   Thumb Code     4  stm32f4xx_tim.o(i.TIM_SetCompare1)
-    TIM_SetCompare3                          0x08000f37   Thumb Code     4  stm32f4xx_tim.o(i.TIM_SetCompare3)
-    TIM_SetCounter                           0x08000f3b   Thumb Code     4  stm32f4xx_tim.o(i.TIM_SetCounter)
-    TIM_SetIC1Prescaler                      0x08000f3f   Thumb Code    18  stm32f4xx_tim.o(i.TIM_SetIC1Prescaler)
-    TIM_SetIC2Prescaler                      0x08000f51   Thumb Code    26  stm32f4xx_tim.o(i.TIM_SetIC2Prescaler)
-    TIM_SetIC3Prescaler                      0x08000f6b   Thumb Code    18  stm32f4xx_tim.o(i.TIM_SetIC3Prescaler)
-    TIM_SetIC4Prescaler                      0x08000f7d   Thumb Code    26  stm32f4xx_tim.o(i.TIM_SetIC4Prescaler)
-    TIM_TimeBaseInit                         0x08000f99   Thumb Code   104  stm32f4xx_tim.o(i.TIM_TimeBaseInit)
-    UsageFault_Handler                       0x0800101d   Thumb Code     4  stm32f4xx_it.o(i.UsageFault_Handler)
-    main                                     0x08001021   Thumb Code   110  main.o(i.main)
-    _fp_init                                 0x08001099   Thumb Code    10  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x080010a1   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x080010a1   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    Region$$Table$$Base                      0x080010a4   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x080010c4   Number         0  anon$$obj.o(Region$$Table)
+    Encoder2_Init                            0x080004d5   Thumb Code   228  encoder2.o(i.Encoder2_Init)
+    Encoder_Init                             0x080005d5   Thumb Code   298  encoder.o(i.Encoder_Init)
+    Encoder_Update                           0x08000735   Thumb Code   276  encoder.o(i.Encoder_Update)
+    GPIO_Init                                0x08000891   Thumb Code   144  stm32f4xx_gpio.o(i.GPIO_Init)
+    GPIO_PinAFConfig                         0x08000921   Thumb Code    70  stm32f4xx_gpio.o(i.GPIO_PinAFConfig)
+    HardFault_Handler                        0x08000967   Thumb Code     4  stm32f4xx_it.o(i.HardFault_Handler)
+    MemManage_Handler                        0x080009b1   Thumb Code     4  stm32f4xx_it.o(i.MemManage_Handler)
+    Motor2_Init                              0x080009b5   Thumb Code   194  motor2.o(i.Motor2_Init)
+    Motor2_Stop                              0x08000a81   Thumb Code    20  motor2.o(i.Motor2_Stop)
+    Motor_Forward                            0x08000a99   Thumb Code    40  motor.o(i.Motor_Forward)
+    Motor_Init                               0x08000ac5   Thumb Code    16  motor.o(i.Motor_Init)
+    Motor_Run_Log                            0x08000ad5   Thumb Code   134  main.o(i.Motor_Run_Log)
+    Motor_Stop                               0x08000b69   Thumb Code    20  motor.o(i.Motor_Stop)
+    NMI_Handler                              0x08000b81   Thumb Code     2  stm32f4xx_it.o(i.NMI_Handler)
+    PendSV_Handler                           0x08000b83   Thumb Code     2  stm32f4xx_it.o(i.PendSV_Handler)
+    RCC_AHB1PeriphClockCmd                   0x08000b85   Thumb Code    26  stm32f4xx_rcc.o(i.RCC_AHB1PeriphClockCmd)
+    RCC_APB1PeriphClockCmd                   0x08000ba5   Thumb Code    26  stm32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd)
+    RCC_APB2PeriphClockCmd                   0x08000bc5   Thumb Code    26  stm32f4xx_rcc.o(i.RCC_APB2PeriphClockCmd)
+    SVC_Handler                              0x08000be5   Thumb Code     2  stm32f4xx_it.o(i.SVC_Handler)
+    SysTick_Handler                          0x08000cd5   Thumb Code    12  delay.o(i.SysTick_Handler)
+    SystemCoreClockUpdate                    0x08000ce5   Thumb Code   170  system_stm32f4xx.o(i.SystemCoreClockUpdate)
+    SystemInit                               0x08000da5   Thumb Code    88  system_stm32f4xx.o(i.SystemInit)
+    TIM_ARRPreloadConfig                     0x08000f2f   Thumb Code    24  stm32f4xx_tim.o(i.TIM_ARRPreloadConfig)
+    TIM_Cmd                                  0x08000f47   Thumb Code    24  stm32f4xx_tim.o(i.TIM_Cmd)
+    TIM_EncoderInterfaceConfig               0x08000f5f   Thumb Code    66  stm32f4xx_tim.o(i.TIM_EncoderInterfaceConfig)
+    TIM_GetCounter                           0x08000fa1   Thumb Code     6  stm32f4xx_tim.o(i.TIM_GetCounter)
+    TIM_ICInit                               0x08000fa7   Thumb Code   110  stm32f4xx_tim.o(i.TIM_ICInit)
+    TIM_ICStructInit                         0x08001015   Thumb Code    18  stm32f4xx_tim.o(i.TIM_ICStructInit)
+    TIM_OC1Init                              0x08001029   Thumb Code   114  stm32f4xx_tim.o(i.TIM_OC1Init)
+    TIM_OC1PreloadConfig                     0x080010a5   Thumb Code    18  stm32f4xx_tim.o(i.TIM_OC1PreloadConfig)
+    TIM_OC3Init                              0x080010b9   Thumb Code   150  stm32f4xx_tim.o(i.TIM_OC3Init)
+    TIM_OC3PreloadConfig                     0x08001159   Thumb Code    18  stm32f4xx_tim.o(i.TIM_OC3PreloadConfig)
+    TIM_OC4Init                              0x0800116d   Thumb Code   112  stm32f4xx_tim.o(i.TIM_OC4Init)
+    TIM_OC4PreloadConfig                     0x080011e5   Thumb Code    26  stm32f4xx_tim.o(i.TIM_OC4PreloadConfig)
+    TIM_OCStructInit                         0x080011ff   Thumb Code    20  stm32f4xx_tim.o(i.TIM_OCStructInit)
+    TIM_SetCompare1                          0x08001213   Thumb Code     4  stm32f4xx_tim.o(i.TIM_SetCompare1)
+    TIM_SetCompare3                          0x08001217   Thumb Code     4  stm32f4xx_tim.o(i.TIM_SetCompare3)
+    TIM_SetCompare4                          0x0800121b   Thumb Code     4  stm32f4xx_tim.o(i.TIM_SetCompare4)
+    TIM_SetCounter                           0x0800121f   Thumb Code     4  stm32f4xx_tim.o(i.TIM_SetCounter)
+    TIM_SetIC1Prescaler                      0x08001223   Thumb Code    18  stm32f4xx_tim.o(i.TIM_SetIC1Prescaler)
+    TIM_SetIC2Prescaler                      0x08001235   Thumb Code    26  stm32f4xx_tim.o(i.TIM_SetIC2Prescaler)
+    TIM_SetIC3Prescaler                      0x0800124f   Thumb Code    18  stm32f4xx_tim.o(i.TIM_SetIC3Prescaler)
+    TIM_SetIC4Prescaler                      0x08001261   Thumb Code    26  stm32f4xx_tim.o(i.TIM_SetIC4Prescaler)
+    TIM_TimeBaseInit                         0x0800127d   Thumb Code   104  stm32f4xx_tim.o(i.TIM_TimeBaseInit)
+    UsageFault_Handler                       0x08001301   Thumb Code     4  stm32f4xx_it.o(i.UsageFault_Handler)
+    main                                     0x08001305   Thumb Code    90  main.o(i.main)
+    _fp_init                                 0x0800136d   Thumb Code    10  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x08001375   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x08001375   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    Region$$Table$$Base                      0x08001380   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x080013a0   Number         0  anon$$obj.o(Region$$Table)
     SystemCoreClock                          0x20000000   Data           4  system_stm32f4xx.o(.data)
     AHBPrescTable                            0x20000004   Data          16  system_stm32f4xx.o(.data)
-    Encoder_Count                            0x20000014   Data           4  encoder.o(.data)
-    Encoder_Delta                            0x20000018   Data           4  encoder.o(.data)
-    Encoder_Total_Count                      0x2000001c   Data           4  encoder.o(.data)
-    Encoder_Speed_RPM                        0x20000020   Data           4  encoder.o(.data)
-    Encoder_Direction                        0x20000024   Data           1  encoder.o(.data)
-    Robot_Linear_Velocity                    0x20000028   Data           4  encoder.o(.data)
-    Robot_Angular_Velocity                   0x2000002c   Data           4  encoder.o(.data)
-    Robot_Distance                           0x20000030   Data           4  encoder.o(.data)
-    Robot_Speed_KMH                          0x20000034   Data           4  encoder.o(.data)
-    Robot_Total_Distance                     0x20000038   Data           4  encoder.o(.data)
-    Motor_Log_Count                          0x20000040   Data           4  data_logger.o(.data)
-    Motor_Log_Finished                       0x20000044   Data           1  data_logger.o(.data)
-    Motor_Log_Buffer                         0x20000054   Data       16000  data_logger.o(.bss)
-    __libspace_start                         0x20003ed4   Data          96  libspace.o(.bss)
-    __temporary_stack_top$libspace           0x20003f34   Data           0  libspace.o(.bss)
+    Motor_Log_Count                          0x20000014   Data           4  data_logger.o(.data)
+    Motor_Log_Finished                       0x20000018   Data           1  data_logger.o(.data)
+    Encoder_Count                            0x20000020   Data           4  encoder.o(.data)
+    Encoder_Delta                            0x20000024   Data           4  encoder.o(.data)
+    Encoder_Total_Count                      0x20000028   Data           4  encoder.o(.data)
+    Encoder_Speed_RPM                        0x2000002c   Data           4  encoder.o(.data)
+    Encoder_Direction                        0x20000030   Data           1  encoder.o(.data)
+    Robot_Linear_Velocity                    0x20000034   Data           4  encoder.o(.data)
+    Robot_Angular_Velocity                   0x20000038   Data           4  encoder.o(.data)
+    Robot_Distance                           0x2000003c   Data           4  encoder.o(.data)
+    Robot_Speed_KMH                          0x20000040   Data           4  encoder.o(.data)
+    Robot_Total_Distance                     0x20000044   Data           4  encoder.o(.data)
+    Encoder2_Delta                           0x2000004c   Data           4  encoder2.o(.data)
+    Encoder2_Total_Count                     0x20000050   Data           4  encoder2.o(.data)
+    Encoder2_Speed_RPM                       0x20000054   Data           4  encoder2.o(.data)
+    Motor_Log_Buffer                         0x20000064   Data       32000  data_logger.o(.bss)
+    __libspace_start                         0x20007d64   Data          96  libspace.o(.bss)
+    __temporary_stack_top$libspace           0x20007dc4   Data           0  libspace.o(.bss)
 
 
 
@@ -1779,148 +1896,164 @@ Memory Map of the image
 
   Image Entry point : 0x08000189
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00001118, Max: 0x00100000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00001404, Max: 0x00100000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000010c4, Max: 0x00100000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000013a0, Max: 0x00100000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x00000188   Data   RO         5225    RESET               startup_stm32f40xx.o
-    0x08000188   0x08000188   0x00000008   Code   RO         5488  * !!!main             c_w.l(__main.o)
-    0x08000190   0x08000190   0x00000034   Code   RO         5645    !!!scatter          c_w.l(__scatter.o)
-    0x080001c4   0x080001c4   0x0000001a   Code   RO         5647    !!handler_copy      c_w.l(__scatter_copy.o)
+    0x08000188   0x08000188   0x00000008   Code   RO         5690  * !!!main             c_w.l(__main.o)
+    0x08000190   0x08000190   0x00000034   Code   RO         5847    !!!scatter          c_w.l(__scatter.o)
+    0x080001c4   0x080001c4   0x0000001a   Code   RO         5849    !!handler_copy      c_w.l(__scatter_copy.o)
     0x080001de   0x080001de   0x00000002   PAD
-    0x080001e0   0x080001e0   0x0000001c   Code   RO         5649    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x080001fc   0x080001fc   0x00000002   Code   RO         5515    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x080001fe   0x080001fe   0x00000004   Code   RO         5521    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5524    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5527    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5529    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5531    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5534    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5536    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5538    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5540    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5542    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5544    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5546    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5548    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5550    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5552    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5554    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5558    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5560    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5562    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         5564    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000002   Code   RO         5565    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
-    0x08000204   0x08000204   0x00000002   Code   RO         5585    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         5598    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         5600    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         5603    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         5606    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         5608    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         5611    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000002   Code   RO         5612    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x08000208   0x08000208   0x00000000   Code   RO         5490    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x08000208   0x08000208   0x00000000   Code   RO         5492    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x08000208   0x08000208   0x00000006   Code   RO         5504    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x0800020e   0x0800020e   0x00000000   Code   RO         5494    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x0800020e   0x0800020e   0x00000004   Code   RO         5495    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x08000212   0x08000212   0x00000000   Code   RO         5497    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x08000212   0x08000212   0x00000008   Code   RO         5498    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x0800021a   0x0800021a   0x00000002   Code   RO         5519    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x0800021c   0x0800021c   0x00000000   Code   RO         5567    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x0800021c   0x0800021c   0x00000004   Code   RO         5568    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x08000220   0x08000220   0x00000006   Code   RO         5569    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x080001e0   0x080001e0   0x0000001c   Code   RO         5851    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x080001fc   0x080001fc   0x00000002   Code   RO         5717    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x080001fe   0x080001fe   0x00000004   Code   RO         5723    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5726    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5729    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5731    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5733    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5736    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5738    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5740    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5742    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5744    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5746    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5748    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5750    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5752    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5754    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5756    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5760    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5762    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5764    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         5766    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000002   Code   RO         5767    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
+    0x08000204   0x08000204   0x00000002   Code   RO         5787    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         5800    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         5802    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         5805    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         5808    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         5810    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         5813    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000002   Code   RO         5814    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
+    0x08000208   0x08000208   0x00000000   Code   RO         5692    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x08000208   0x08000208   0x00000000   Code   RO         5694    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x08000208   0x08000208   0x00000006   Code   RO         5706    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x0800020e   0x0800020e   0x00000000   Code   RO         5696    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x0800020e   0x0800020e   0x00000004   Code   RO         5697    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x08000212   0x08000212   0x00000000   Code   RO         5699    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x08000212   0x08000212   0x00000008   Code   RO         5700    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x0800021a   0x0800021a   0x00000002   Code   RO         5721    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x0800021c   0x0800021c   0x00000000   Code   RO         5769    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x0800021c   0x0800021c   0x00000004   Code   RO         5770    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x08000220   0x08000220   0x00000006   Code   RO         5771    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
     0x08000226   0x08000226   0x00000002   PAD
     0x08000228   0x08000228   0x00000040   Code   RO         5226    .text               startup_stm32f40xx.o
-    0x08000268   0x08000268   0x00000006   Code   RO         5486    .text               c_w.l(heapauxi.o)
-    0x0800026e   0x0800026e   0x0000004a   Code   RO         5506    .text               c_w.l(sys_stackheap_outer.o)
-    0x080002b8   0x080002b8   0x00000012   Code   RO         5508    .text               c_w.l(exit.o)
+    0x08000268   0x08000268   0x00000006   Code   RO         5688    .text               c_w.l(heapauxi.o)
+    0x0800026e   0x0800026e   0x0000004a   Code   RO         5708    .text               c_w.l(sys_stackheap_outer.o)
+    0x080002b8   0x080002b8   0x00000012   Code   RO         5710    .text               c_w.l(exit.o)
     0x080002ca   0x080002ca   0x00000002   PAD
-    0x080002cc   0x080002cc   0x00000008   Code   RO         5516    .text               c_w.l(libspace.o)
-    0x080002d4   0x080002d4   0x0000000c   Code   RO         5577    .text               c_w.l(sys_exit.o)
-    0x080002e0   0x080002e0   0x00000002   Code   RO         5588    .text               c_w.l(use_no_semi.o)
-    0x080002e2   0x080002e2   0x00000000   Code   RO         5590    .text               c_w.l(indicate_semi.o)
+    0x080002cc   0x080002cc   0x00000008   Code   RO         5718    .text               c_w.l(libspace.o)
+    0x080002d4   0x080002d4   0x0000000c   Code   RO         5779    .text               c_w.l(sys_exit.o)
+    0x080002e0   0x080002e0   0x00000002   Code   RO         5790    .text               c_w.l(use_no_semi.o)
+    0x080002e2   0x080002e2   0x00000000   Code   RO         5792    .text               c_w.l(indicate_semi.o)
     0x080002e2   0x080002e2   0x00000002   PAD
     0x080002e4   0x080002e4   0x00000070   Code   RO         5233    i.BSP_Motor_GPIO_Init  bsp.o
     0x08000354   0x08000354   0x0000007c   Code   RO         5234    i.BSP_Motor_PWM_Init  bsp.o
     0x080003d0   0x080003d0   0x00000004   Code   RO         5116    i.BusFault_Handler  stm32f4xx_it.o
-    0x080003d4   0x080003d4   0x00000014   Code   RO         5359    i.DataLogger_Init   data_logger.o
-    0x080003e8   0x080003e8   0x00000078   Code   RO         5360    i.DataLogger_Record  data_logger.o
+    0x080003d4   0x080003d4   0x00000014   Code   RO         5266    i.DataLogger_Init   data_logger.o
+    0x080003e8   0x080003e8   0x00000078   Code   RO         5267    i.DataLogger_Record  data_logger.o
     0x08000460   0x08000460   0x00000002   Code   RO         5117    i.DebugMon_Handler  stm32f4xx_it.o
     0x08000462   0x08000462   0x00000002   PAD
-    0x08000464   0x08000464   0x0000000c   Code   RO         5396    i.Delay_GetTick     delay.o
-    0x08000470   0x08000470   0x00000064   Code   RO         5397    i.Delay_Init        delay.o
-    0x080004d4   0x080004d4   0x00000160   Code   RO         5317    i.Encoder_Init      encoder.o
-    0x08000634   0x08000634   0x0000015c   Code   RO         5319    i.Encoder_Update    encoder.o
-    0x08000790   0x08000790   0x00000090   Code   RO         1986    i.GPIO_Init         stm32f4xx_gpio.o
-    0x08000820   0x08000820   0x00000046   Code   RO         1987    i.GPIO_PinAFConfig  stm32f4xx_gpio.o
-    0x08000866   0x08000866   0x00000004   Code   RO         5118    i.HardFault_Handler  stm32f4xx_it.o
-    0x0800086a   0x0800086a   0x00000004   Code   RO         5119    i.MemManage_Handler  stm32f4xx_it.o
-    0x0800086e   0x0800086e   0x00000002   PAD
-    0x08000870   0x08000870   0x00000020   Code   RO         5266    i.Motor_Forward     motor.o
-    0x08000890   0x08000890   0x00000010   Code   RO         5267    i.Motor_Init        motor.o
-    0x080008a0   0x080008a0   0x0000008c   Code   RO         5447    i.Motor_Run_Log     main.o
-    0x0800092c   0x0800092c   0x00000024   Code   RO         5269    i.Motor_SetDuty     motor.o
-    0x08000950   0x08000950   0x00000018   Code   RO         5270    i.Motor_Stop        motor.o
-    0x08000968   0x08000968   0x00000002   Code   RO         5120    i.NMI_Handler       stm32f4xx_it.o
-    0x0800096a   0x0800096a   0x00000002   Code   RO         5121    i.PendSV_Handler    stm32f4xx_it.o
-    0x0800096c   0x0800096c   0x00000020   Code   RO         2912    i.RCC_AHB1PeriphClockCmd  stm32f4xx_rcc.o
-    0x0800098c   0x0800098c   0x00000020   Code   RO         2921    i.RCC_APB1PeriphClockCmd  stm32f4xx_rcc.o
-    0x080009ac   0x080009ac   0x00000002   Code   RO         5122    i.SVC_Handler       stm32f4xx_it.o
-    0x080009ae   0x080009ae   0x00000002   PAD
-    0x080009b0   0x080009b0   0x000000ec   Code   RO         5185    i.SetSysClock       system_stm32f4xx.o
-    0x08000a9c   0x08000a9c   0x00000010   Code   RO         5399    i.SysTick_Handler   delay.o
-    0x08000aac   0x08000aac   0x000000c0   Code   RO         5186    i.SystemCoreClockUpdate  system_stm32f4xx.o
-    0x08000b6c   0x08000b6c   0x00000068   Code   RO         5187    i.SystemInit        system_stm32f4xx.o
-    0x08000bd4   0x08000bd4   0x0000003a   Code   RO         4292    i.TI1_Config        stm32f4xx_tim.o
-    0x08000c0e   0x08000c0e   0x00000050   Code   RO         4293    i.TI2_Config        stm32f4xx_tim.o
-    0x08000c5e   0x08000c5e   0x00000048   Code   RO         4294    i.TI3_Config        stm32f4xx_tim.o
-    0x08000ca6   0x08000ca6   0x00000050   Code   RO         4295    i.TI4_Config        stm32f4xx_tim.o
-    0x08000cf6   0x08000cf6   0x00000018   Code   RO         4296    i.TIM_ARRPreloadConfig  stm32f4xx_tim.o
-    0x08000d0e   0x08000d0e   0x00000018   Code   RO         4308    i.TIM_Cmd           stm32f4xx_tim.o
-    0x08000d26   0x08000d26   0x00000042   Code   RO         4317    i.TIM_EncoderInterfaceConfig  stm32f4xx_tim.o
-    0x08000d68   0x08000d68   0x00000006   Code   RO         4327    i.TIM_GetCounter    stm32f4xx_tim.o
-    0x08000d6e   0x08000d6e   0x0000006e   Code   RO         4331    i.TIM_ICInit        stm32f4xx_tim.o
-    0x08000ddc   0x08000ddc   0x00000012   Code   RO         4332    i.TIM_ICStructInit  stm32f4xx_tim.o
-    0x08000dee   0x08000dee   0x00000002   PAD
-    0x08000df0   0x08000df0   0x0000007c   Code   RO         4337    i.TIM_OC1Init       stm32f4xx_tim.o
-    0x08000e6c   0x08000e6c   0x00000012   Code   RO         4340    i.TIM_OC1PreloadConfig  stm32f4xx_tim.o
-    0x08000e7e   0x08000e7e   0x00000002   PAD
-    0x08000e80   0x08000e80   0x000000a0   Code   RO         4347    i.TIM_OC3Init       stm32f4xx_tim.o
-    0x08000f20   0x08000f20   0x00000012   Code   RO         4350    i.TIM_OC3PreloadConfig  stm32f4xx_tim.o
-    0x08000f32   0x08000f32   0x00000004   Code   RO         4370    i.TIM_SetCompare1   stm32f4xx_tim.o
-    0x08000f36   0x08000f36   0x00000004   Code   RO         4372    i.TIM_SetCompare3   stm32f4xx_tim.o
-    0x08000f3a   0x08000f3a   0x00000004   Code   RO         4374    i.TIM_SetCounter    stm32f4xx_tim.o
-    0x08000f3e   0x08000f3e   0x00000012   Code   RO         4375    i.TIM_SetIC1Prescaler  stm32f4xx_tim.o
-    0x08000f50   0x08000f50   0x0000001a   Code   RO         4376    i.TIM_SetIC2Prescaler  stm32f4xx_tim.o
-    0x08000f6a   0x08000f6a   0x00000012   Code   RO         4377    i.TIM_SetIC3Prescaler  stm32f4xx_tim.o
-    0x08000f7c   0x08000f7c   0x0000001a   Code   RO         4378    i.TIM_SetIC4Prescaler  stm32f4xx_tim.o
-    0x08000f96   0x08000f96   0x00000002   PAD
-    0x08000f98   0x08000f98   0x00000084   Code   RO         4380    i.TIM_TimeBaseInit  stm32f4xx_tim.o
-    0x0800101c   0x0800101c   0x00000004   Code   RO         5123    i.UsageFault_Handler  stm32f4xx_it.o
-    0x08001020   0x08001020   0x00000078   Code   RO         5448    i.main              main.o
-    0x08001098   0x08001098   0x0000000a   Code   RO         5575    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x080010a2   0x080010a2   0x00000002   PAD
-    0x080010a4   0x080010a4   0x00000020   Data   RO         5643    Region$$Table       anon$$obj.o
+    0x08000464   0x08000464   0x0000000c   Code   RO         5303    i.Delay_GetTick     delay.o
+    0x08000470   0x08000470   0x00000064   Code   RO         5304    i.Delay_Init        delay.o
+    0x080004d4   0x080004d4   0x00000100   Code   RO         5396    i.Encoder2_Init     encoder2.o
+    0x080005d4   0x080005d4   0x00000160   Code   RO         5354    i.Encoder_Init      encoder.o
+    0x08000734   0x08000734   0x0000015c   Code   RO         5356    i.Encoder_Update    encoder.o
+    0x08000890   0x08000890   0x00000090   Code   RO         1986    i.GPIO_Init         stm32f4xx_gpio.o
+    0x08000920   0x08000920   0x00000046   Code   RO         1987    i.GPIO_PinAFConfig  stm32f4xx_gpio.o
+    0x08000966   0x08000966   0x00000004   Code   RO         5118    i.HardFault_Handler  stm32f4xx_it.o
+    0x0800096a   0x0800096a   0x00000002   PAD
+    0x0800096c   0x0800096c   0x0000000c   Code   RO         5445    i.Ident_Delta       main.o
+    0x08000978   0x08000978   0x00000016   Code   RO         5446    i.Ident_Drive       main.o
+    0x0800098e   0x0800098e   0x00000008   Code   RO         5447    i.Ident_Encoder_Update  main.o
+    0x08000996   0x08000996   0x00000002   PAD
+    0x08000998   0x08000998   0x0000000c   Code   RO         5448    i.Ident_Speed_RPM   main.o
+    0x080009a4   0x080009a4   0x0000000c   Code   RO         5449    i.Ident_Stop_All    main.o
+    0x080009b0   0x080009b0   0x00000004   Code   RO         5119    i.MemManage_Handler  stm32f4xx_it.o
+    0x080009b4   0x080009b4   0x000000cc   Code   RO         5566    i.Motor2_Init       motor2.o
+    0x08000a80   0x08000a80   0x00000018   Code   RO         5568    i.Motor2_Stop       motor2.o
+    0x08000a98   0x08000a98   0x0000002c   Code   RO         5517    i.Motor_Forward     motor.o
+    0x08000ac4   0x08000ac4   0x00000010   Code   RO         5518    i.Motor_Init        motor.o
+    0x08000ad4   0x08000ad4   0x00000094   Code   RO         5450    i.Motor_Run_Log     main.o
+    0x08000b68   0x08000b68   0x00000018   Code   RO         5521    i.Motor_Stop        motor.o
+    0x08000b80   0x08000b80   0x00000002   Code   RO         5120    i.NMI_Handler       stm32f4xx_it.o
+    0x08000b82   0x08000b82   0x00000002   Code   RO         5121    i.PendSV_Handler    stm32f4xx_it.o
+    0x08000b84   0x08000b84   0x00000020   Code   RO         2912    i.RCC_AHB1PeriphClockCmd  stm32f4xx_rcc.o
+    0x08000ba4   0x08000ba4   0x00000020   Code   RO         2921    i.RCC_APB1PeriphClockCmd  stm32f4xx_rcc.o
+    0x08000bc4   0x08000bc4   0x00000020   Code   RO         2924    i.RCC_APB2PeriphClockCmd  stm32f4xx_rcc.o
+    0x08000be4   0x08000be4   0x00000002   Code   RO         5122    i.SVC_Handler       stm32f4xx_it.o
+    0x08000be6   0x08000be6   0x00000002   PAD
+    0x08000be8   0x08000be8   0x000000ec   Code   RO         5185    i.SetSysClock       system_stm32f4xx.o
+    0x08000cd4   0x08000cd4   0x00000010   Code   RO         5306    i.SysTick_Handler   delay.o
+    0x08000ce4   0x08000ce4   0x000000c0   Code   RO         5186    i.SystemCoreClockUpdate  system_stm32f4xx.o
+    0x08000da4   0x08000da4   0x00000068   Code   RO         5187    i.SystemInit        system_stm32f4xx.o
+    0x08000e0c   0x08000e0c   0x0000003a   Code   RO         4292    i.TI1_Config        stm32f4xx_tim.o
+    0x08000e46   0x08000e46   0x00000050   Code   RO         4293    i.TI2_Config        stm32f4xx_tim.o
+    0x08000e96   0x08000e96   0x00000048   Code   RO         4294    i.TI3_Config        stm32f4xx_tim.o
+    0x08000ede   0x08000ede   0x00000050   Code   RO         4295    i.TI4_Config        stm32f4xx_tim.o
+    0x08000f2e   0x08000f2e   0x00000018   Code   RO         4296    i.TIM_ARRPreloadConfig  stm32f4xx_tim.o
+    0x08000f46   0x08000f46   0x00000018   Code   RO         4308    i.TIM_Cmd           stm32f4xx_tim.o
+    0x08000f5e   0x08000f5e   0x00000042   Code   RO         4317    i.TIM_EncoderInterfaceConfig  stm32f4xx_tim.o
+    0x08000fa0   0x08000fa0   0x00000006   Code   RO         4327    i.TIM_GetCounter    stm32f4xx_tim.o
+    0x08000fa6   0x08000fa6   0x0000006e   Code   RO         4331    i.TIM_ICInit        stm32f4xx_tim.o
+    0x08001014   0x08001014   0x00000012   Code   RO         4332    i.TIM_ICStructInit  stm32f4xx_tim.o
+    0x08001026   0x08001026   0x00000002   PAD
+    0x08001028   0x08001028   0x0000007c   Code   RO         4337    i.TIM_OC1Init       stm32f4xx_tim.o
+    0x080010a4   0x080010a4   0x00000012   Code   RO         4340    i.TIM_OC1PreloadConfig  stm32f4xx_tim.o
+    0x080010b6   0x080010b6   0x00000002   PAD
+    0x080010b8   0x080010b8   0x000000a0   Code   RO         4347    i.TIM_OC3Init       stm32f4xx_tim.o
+    0x08001158   0x08001158   0x00000012   Code   RO         4350    i.TIM_OC3PreloadConfig  stm32f4xx_tim.o
+    0x0800116a   0x0800116a   0x00000002   PAD
+    0x0800116c   0x0800116c   0x00000078   Code   RO         4352    i.TIM_OC4Init       stm32f4xx_tim.o
+    0x080011e4   0x080011e4   0x0000001a   Code   RO         4354    i.TIM_OC4PreloadConfig  stm32f4xx_tim.o
+    0x080011fe   0x080011fe   0x00000014   Code   RO         4355    i.TIM_OCStructInit  stm32f4xx_tim.o
+    0x08001212   0x08001212   0x00000004   Code   RO         4370    i.TIM_SetCompare1   stm32f4xx_tim.o
+    0x08001216   0x08001216   0x00000004   Code   RO         4372    i.TIM_SetCompare3   stm32f4xx_tim.o
+    0x0800121a   0x0800121a   0x00000004   Code   RO         4373    i.TIM_SetCompare4   stm32f4xx_tim.o
+    0x0800121e   0x0800121e   0x00000004   Code   RO         4374    i.TIM_SetCounter    stm32f4xx_tim.o
+    0x08001222   0x08001222   0x00000012   Code   RO         4375    i.TIM_SetIC1Prescaler  stm32f4xx_tim.o
+    0x08001234   0x08001234   0x0000001a   Code   RO         4376    i.TIM_SetIC2Prescaler  stm32f4xx_tim.o
+    0x0800124e   0x0800124e   0x00000012   Code   RO         4377    i.TIM_SetIC3Prescaler  stm32f4xx_tim.o
+    0x08001260   0x08001260   0x0000001a   Code   RO         4378    i.TIM_SetIC4Prescaler  stm32f4xx_tim.o
+    0x0800127a   0x0800127a   0x00000002   PAD
+    0x0800127c   0x0800127c   0x00000084   Code   RO         4380    i.TIM_TimeBaseInit  stm32f4xx_tim.o
+    0x08001300   0x08001300   0x00000004   Code   RO         5123    i.UsageFault_Handler  stm32f4xx_it.o
+    0x08001304   0x08001304   0x00000068   Code   RO         5451    i.main              main.o
+    0x0800136c   0x0800136c   0x0000000a   Code   RO         5777    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x08001376   0x08001376   0x0000000a   Data   RO         5452    .constdata          main.o
+    0x08001380   0x08001380   0x00000020   Data   RO         5845    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080010c4, Size: 0x00004538, Max: 0x00020000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080013a0, Size: 0x000083c8, Max: 0x00020000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x080010c4   0x00000014   Data   RW         5188    .data               system_stm32f4xx.o
-    0x20000014   0x080010d8   0x0000002c   Data   RW         5320    .data               encoder.o
-    0x20000040   0x08001104   0x00000005   Data   RW         5362    .data               data_logger.o
-    0x20000045   0x08001109   0x00000003   PAD
-    0x20000048   0x0800110c   0x00000004   Data   RW         5400    .data               delay.o
-    0x2000004c   0x08001110   0x00000008   Data   RW         5449    .data               main.o
-    0x20000054        -       0x00003e80   Zero   RW         5361    .bss                data_logger.o
-    0x20003ed4        -       0x00000060   Zero   RW         5517    .bss                c_w.l(libspace.o)
-    0x20003f34   0x08001118   0x00000004   PAD
-    0x20003f38        -       0x00000200   Zero   RW         5224    HEAP                startup_stm32f40xx.o
-    0x20004138        -       0x00000400   Zero   RW         5223    STACK               startup_stm32f40xx.o
+    0x20000000   0x080013a0   0x00000014   Data   RW         5188    .data               system_stm32f4xx.o
+    0x20000014   0x080013b4   0x00000005   Data   RW         5269    .data               data_logger.o
+    0x20000019   0x080013b9   0x00000003   PAD
+    0x2000001c   0x080013bc   0x00000004   Data   RW         5307    .data               delay.o
+    0x20000020   0x080013c0   0x0000002c   Data   RW         5357    .data               encoder.o
+    0x2000004c   0x080013ec   0x0000000e   Data   RW         5399    .data               encoder2.o
+    0x2000005a   0x080013fa   0x00000002   PAD
+    0x2000005c   0x080013fc   0x00000008   Data   RW         5453    .data               main.o
+    0x20000064        -       0x00007d00   Zero   RW         5268    .bss                data_logger.o
+    0x20007d64        -       0x00000060   Zero   RW         5719    .bss                c_w.l(libspace.o)
+    0x20007dc4   0x08001404   0x00000004   PAD
+    0x20007dc8        -       0x00000200   Zero   RW         5224    HEAP                startup_stm32f40xx.o
+    0x20007fc8        -       0x00000400   Zero   RW         5223    STACK               startup_stm32f40xx.o
 
 
 ==============================================================================
@@ -1931,23 +2064,25 @@ Image component sizes
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
        236         14          0          0          0       1151   bsp.o
-       140         24          0          5      16000       2200   data_logger.o
+       140         24          0          5      32000       2200   data_logger.o
        128         24          0          4          0      28214   delay.o
        700        126          0         44          0       2571   encoder.o
-       260         30          0          8          0       1335   main.o
+       256         28          0         14          0       1513   encoder2.o
+       318         38         10          8          0       4271   main.o
          0          0          0          0          0     269000   misc.o
-       108         14          0          0          0       1938   motor.o
+        84          8          0          0          0       1402   motor.o
+       228         14          0          0          0       1116   motor2.o
         64         26        392          0       1536        820   startup_stm32f40xx.o
        214          0          0          0          0       1763   stm32f4xx_gpio.o
         24          0          0          0          0       3604   stm32f4xx_it.o
-        64         12          0          0          0       1122   stm32f4xx_rcc.o
-      1090         48          0          0          0      14021   stm32f4xx_tim.o
+        96         18          0          0          0       1683   stm32f4xx_rcc.o
+      1260         56          0          0          0      16327   stm32f4xx_tim.o
        532         54          0         20          0       2497   system_stm32f4xx.o
 
     ----------------------------------------------------------------------
-      3572        372        424         84      17536     330236   Object Totals
+      4296        430        434        100      33536     338132   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        12          0          0          3          0          0   (incl. Padding)
+        16          0          0          5          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -1976,8 +2111,8 @@ Image component sizes
         10          0          0          0          0        116   fpinit.o
 
     ----------------------------------------------------------------------
-       296         16          0          0        100        700   Library Totals
-        10          0          0          0          4          0   (incl. Padding)
+       294         16          0          0        100        700   Library Totals
+         8          0          0          0          4          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -1987,7 +2122,7 @@ Image component sizes
         10          0          0          0          0        116   fz_wm.l
 
     ----------------------------------------------------------------------
-       296         16          0          0        100        700   Library Totals
+       294         16          0          0        100        700   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -1996,15 +2131,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      3868        388        424         84      17636     326180   Grand Totals
-      3868        388        424         84      17636     326180   ELF Image Totals
-      3868        388        424         84          0          0   ROM Totals
+      4590        446        434        100      33636     332876   Grand Totals
+      4590        446        434        100      33636     332876   ELF Image Totals
+      4590        446        434        100          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 4292 (   4.19kB)
-    Total RW  Size (RW Data + ZI Data)             17720 (  17.30kB)
-    Total ROM Size (Code + RO Data + RW Data)       4376 (   4.27kB)
+    Total RO  Size (Code + RO Data)                 5024 (   4.91kB)
+    Total RW  Size (RW Data + ZI Data)             33736 (  32.95kB)
+    Total ROM Size (Code + RO Data + RW Data)       5124 (   5.00kB)
 
 ==============================================================================
 
