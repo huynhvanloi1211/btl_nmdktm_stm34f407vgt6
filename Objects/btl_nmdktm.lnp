@@ -55,6 +55,7 @@
 ".\objects\hcsr04.o"
 ".\objects\pid1.o"
 ".\objects\pid2.o"
+".\objects\fuzzy_pi.o"
 --strict --scatter ".\Objects\btl_nmdktm.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

@@ -1,179 +1,190 @@
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
 #include "stm32f4xx.h"
-
 #include "delay.h"
+#include "pinmap.h"
+#include "bsp.h"
 #include "motor.h"
 #include "motor2.h"
 #include "encoder.h"
 #include "encoder2.h"
 #include "hcsr04.h"
+#include "data_logger.h"
+#include "control_config.h"
+#include "fuzzy_pi.h"
 #include "pid1.h"
 #include "pid2.h"
 
-/* ================= CAU HINH NGUONG KHOANG CACH & TOC DO ================= */
-#define CONTROL_PERIOD_MS       50U         /* Chu ky dieu khien toc do (ms) */
-#define US_PERIOD_MS            100U        /* Chu ky kich do sieu am (ms) */
+/* =========================================================================
+ * 1. MACROS CAU HINH CHU KY & DIEU KHIEN
+ * ========================================================================= */
+#define FUZZY_PI_PERIOD_MS      ((uint32_t)(FUZZY_TS_S * 1000.0f))     /* 100 ms */
+#define PID_LOOP_PERIOD_MS      ((uint32_t)(MOTOR_PI_TS_S * 1000.0f))  /* 50 ms  */
+#define US_TRIGGER_PERIOD_MS    100U                                    /* Kich sieu am 100 ms */
 
-#define STOP_DISTANCE_CM        50.0f       /* Duoi 50cm -> dung; >= 50cm -> chay */
-#define RUN_SPEED_RPM           120.0f      /* Toc do dat khi xe chay (RPM) */
-#define AVG_WINDOW              3U          /* So mau loc trung binh truot */
+#define PID1_ACCEL_RPM_S        300.0f
+#define PID1_DECEL_RPM_S        300.0f
+#define PID2_ACCEL_RPM_S        300.0f
+#define PID2_DECEL_RPM_S        300.0f
 
-/* Bien toan cuc de theo doi nhanh trong Watch Window */
-volatile float    raw_distance_cm  = -1.0f;
-volatile float    filt_distance_cm = -1.0f;
-volatile float    target_rpm_cmd   = 0.0f;
-volatile uint8_t  car_running_flag = 0U;
-volatile uint32_t us_trig_count    = 0U;
-volatile uint32_t us_valid_count   = 0U;
+/* =========================================================================
+ * 2. BIEN TOAN CUC DE THEO DOI TRONG KEIL DEBUG WATCH WINDOW
+ * ========================================================================= */
+FuzzyPI           g_fuzzy_pi;
 
-static float    dist_buf[AVG_WINDOW];
-static uint8_t  dist_idx           = 0U;
-static uint8_t  dist_count         = 0U;
-static float    dist_sum           = 0.0f;
+volatile uint32_t g_now_ms        = 0U;
+volatile float    g_us_dist_cm    = -1.0f;
+volatile float    g_distance_m    = D_REF_M;
+volatile bool     g_dist_valid    = false;
+volatile float    g_v_ref_mps     = 0.0f;
+volatile float    g_rpm_ref       = 0.0f;
 
-static uint32_t next_ctrl_tick     = 0U;
-static uint32_t next_us_tick       = 0U;
+volatile float    g_rpm_meas_1    = 0.0f;
+volatile float    g_rpm_meas_2    = 0.0f;
+volatile int32_t  g_delta_1       = 0;
+volatile int32_t  g_delta_2       = 0;
 
-static void Stop_Motors_And_Reset_PID(void)
+volatile float    g_pwm_cmd_1     = 0.0f;
+volatile float    g_pwm_cmd_2     = 0.0f;
+volatile uint8_t  g_pid1_fault    = 0U;
+volatile uint8_t  g_pid2_fault    = 0U;
+
+/* =========================================================================
+ * 3. HAM KHOI TAO & DOC KHOANG CACH SIEU AM
+ * ========================================================================= */
+static void System_Peripherals_Init(void)
 {
-    Motor_Stop();
-    Motor2_Stop();
-    PID1_Reset();
-    PID2_Reset();
-}
-
-static void Reset_Distance_Filter(void)
-{
-    uint8_t i;
-    dist_idx   = 0U;
-    dist_count = 0U;
-    dist_sum   = 0.0f;
-    for (i = 0U; i < AVG_WINDOW; i++)
-    {
-        dist_buf[i] = 0.0f;
-    }
-    filt_distance_cm = -1.0f;
-}
-
-static float Update_Distance_Filter(float d_cm)
-{
-    if (dist_count < AVG_WINDOW)
-    {
-        dist_buf[dist_idx] = d_cm;
-        dist_sum += d_cm;
-        dist_count++;
-    }
-    else
-    {
-        dist_sum -= dist_buf[dist_idx];
-        dist_buf[dist_idx] = d_cm;
-        dist_sum += d_cm;
-    }
-
-    dist_idx++;
-    if (dist_idx >= AVG_WINDOW)
-    {
-        dist_idx = 0U;
-    }
-
-    return dist_sum / (float)dist_count;
-}
-
-int main(void)
-{
-    float    ts_sec = (float)CONTROL_PERIOD_MS / 1000.0f;
-    uint32_t now_tick;
-    float    d_meas;
-
-    SystemCoreClockUpdate();
     Delay_Init();
-
     Motor_Init();
     Motor2_Init();
     Encoder_Init();
     Encoder2_Init();
     Ultrasonic_Init();
+    DataLogger_Init();
 
-    PID1_Init(ts_sec);
-    PID2_Init(ts_sec);
-    Reset_Distance_Filter();
+    PID1_Init(MOTOR_PI_TS_S, PID1_ACCEL_RPM_S, PID1_DECEL_RPM_S);
+    PID2_Init(MOTOR_PI_TS_S, PID2_ACCEL_RPM_S, PID2_DECEL_RPM_S);
+    FuzzyPI_Reset(&g_fuzzy_pi);
+}
 
-    now_tick       = Delay_GetTick();
-    next_ctrl_tick = now_tick + CONTROL_PERIOD_MS;
+static bool Read_Ultrasonic_Meters(float *out_dist_m, float *out_dist_cm)
+{
+    float dist_cm;
 
-    /* Kich do sieu am lan dau */
-    Ultrasonic_Trigger();
-    us_trig_count++;
-    next_us_tick = now_tick + US_PERIOD_MS;
-
-    while (1)
+    if (Ultrasonic_IsReady() != 0U)
     {
-        now_tick = Delay_GetTick();
+        dist_cm = Ultrasonic_GetLatestDistance_cm();
+        *out_dist_cm = dist_cm;
 
-        /* 1. Kich xung sieu am dinh ky moi 100 ms */
-        if ((int32_t)(now_tick - next_us_tick) >= 0)
+        if (dist_cm > 0.0f)
         {
-            next_us_tick += US_PERIOD_MS;
+            *out_dist_m = dist_cm / 100.0f;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/* =========================================================================
+ * 4. HAM MAIN CHINH
+ * ========================================================================= */
+int main(void)
+{
+    uint32_t last_50ms;
+    uint32_t last_100ms;
+    uint32_t last_us_trig;
+    float    d_tmp;
+    float    cm_tmp;
+    float    v_tmp;
+    bool     ok_tmp;
+    float    p1_tmp;
+    float    p2_tmp;
+
+    System_Peripherals_Init();
+
+    last_50ms      = Delay_GetTick();
+    last_100ms     = last_50ms;
+    last_us_trig   = last_50ms;
+
+    /* Kich xung Trigger dau tien cho HC-SR04 */
+    Ultrasonic_Trigger();
+
+    while (true)
+    {
+        g_now_ms = Delay_GetTick();
+
+        /* Kich do sieu am dinh ky moi 100 ms (ngat EXTI1 tu tinh do rong Echo) */
+        if ((g_now_ms - last_us_trig) >= US_TRIGGER_PERIOD_MS)
+        {
+            last_us_trig += US_TRIGGER_PERIOD_MS;
             Ultrasonic_Trigger();
-            us_trig_count++;
         }
 
-        /* 2. Doc ket qua khi ngat EXTI1 do xong Echo */
-        if (Ultrasonic_IsReady() != 0U)
+        /* Vong dieu khien ngoai chu ky 100 ms: Fuzzy-PI */
+        if ((g_now_ms - last_100ms) >= FUZZY_PI_PERIOD_MS)
         {
-            d_meas = Ultrasonic_GetLatestDistance_cm();
-            raw_distance_cm = d_meas;
+            last_100ms += FUZZY_PI_PERIOD_MS;
 
-            if (d_meas > 0.0f)
+            d_tmp  = g_distance_m;
+            cm_tmp = g_us_dist_cm;
+            (void)Read_Ultrasonic_Meters(&d_tmp, &cm_tmp);
+
+            ok_tmp = FuzzyPI_Step(&g_fuzzy_pi, d_tmp, &v_tmp);
+
+            g_us_dist_cm = cm_tmp;
+            g_distance_m = d_tmp;
+            g_dist_valid = ok_tmp;
+
+            if (!ok_tmp)
             {
-                us_valid_count++;
-                filt_distance_cm = Update_Distance_Filter(d_meas);
+                g_v_ref_mps = 0.0f;
+                g_rpm_ref   = 0.0f;
             }
             else
             {
-                /* Mat tin hieu hoac ngoai tam do */
-                Reset_Distance_Filter();
+                g_v_ref_mps = v_tmp;
+                g_rpm_ref   = FuzzyPI_ToRPM(v_tmp);
             }
         }
 
-        /* 3. Vong dieu khien xe dinh ky moi 50 ms */
-        if ((int32_t)(now_tick - next_ctrl_tick) >= 0)
+        /* Vong dieu khien trong chu ky 50 ms: Encoder + PID1/PID2 + DataLogger */
+        if ((g_now_ms - last_50ms) >= PID_LOOP_PERIOD_MS)
         {
-            next_ctrl_tick += CONTROL_PERIOD_MS;
+            last_50ms += PID_LOOP_PERIOD_MS;
 
             Encoder_Update();
             Encoder2_Update();
 
-            /* Kiem tra dieu kien khoang cach: < 50 cm thi dung, >= 50 cm thi chay */
-            if ((filt_distance_cm > 0.0f) && (filt_distance_cm < STOP_DISTANCE_CM))
-            {
-                target_rpm_cmd   = 0.0f;
-                car_running_flag = 0U;
-                Stop_Motors_And_Reset_PID();
-            }
-            else if (filt_distance_cm >= STOP_DISTANCE_CM)
-            {
-                target_rpm_cmd   = RUN_SPEED_RPM;
-                car_running_flag = 1U;
+            g_delta_1    = Encoder_Delta;
+            g_rpm_meas_1 = Encoder_Speed_RPM;
+            g_delta_2    = Encoder2_Delta;
+            g_rpm_meas_2 = Encoder2_Speed_RPM;
 
-                (void)PID1_Step(target_rpm_cmd, Encoder_Speed_RPM);
-                (void)PID2_Step(target_rpm_cmd, Encoder2_Speed_RPM);
-
-                if ((PID1_IsFault() != 0U) || (PID2_IsFault() != 0U))
-                {
-                    Stop_Motors_And_Reset_PID();
-                    while (1)
-                    {
-                        __NOP();
-                    }
-                }
+            if (!g_dist_valid)
+            {
+                PID1_ForceStop();
+                PID2_ForceStop();
+                p1_tmp = 0.0f;
+                p2_tmp = 0.0f;
             }
             else
             {
-                /* Chua co du lieu hop le -> giu dung de an toan */
-                target_rpm_cmd   = 0.0f;
-                car_running_flag = 0U;
-                Stop_Motors_And_Reset_PID();
+                p1_tmp = PID1_Step(g_rpm_ref, g_rpm_meas_1);
+                p2_tmp = PID2_Step(g_rpm_ref, g_rpm_meas_2);
             }
+
+            g_pwm_cmd_1  = p1_tmp;
+            g_pwm_cmd_2  = p2_tmp;
+            g_pid1_fault = PID1_IsFault();
+            g_pid2_fault = PID2_IsFault();
+
+            DataLogger_RecordDual(
+                g_now_ms,
+                g_pwm_cmd_1, g_delta_1, g_rpm_meas_1,
+                g_pwm_cmd_2, g_delta_2, g_rpm_meas_2
+            );
         }
     }
 }

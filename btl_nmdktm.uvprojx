@@ -673,6 +673,16 @@
               <FileType>5</FileType>
               <FilePath>.\pid2.h</FilePath>
             </File>
+            <File>
+              <FileName>fuzzy_pi.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\fuzzy_pi.h</FilePath>
+            </File>
+            <File>
+              <FileName>control_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\control_config.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -742,6 +752,11 @@
               <FileName>pid2.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\pid2.c</FilePath>
+            </File>
+            <File>
+              <FileName>fuzzy_pi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\fuzzy_pi.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -1,7 +1,9 @@
 .\objects\main.o: main.c
+.\objects\main.o: C:\download\app_study\keilc\keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\main.o: C:\download\app_study\keilc\keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\main.o: C:\download\app_study\keilc\keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
 .\objects\main.o: .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h
 .\objects\main.o: .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Include\core_cm4.h
-.\objects\main.o: C:\download\app_study\keilc\keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\main.o: .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Include\core_cmInstr.h
 .\objects\main.o: .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Include\core_cmFunc.h
 .\objects\main.o: .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\CMSIS\Include\core_cmSimd.h
@@ -35,11 +37,15 @@
 .\objects\main.o: .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_dcmi.h
 .\objects\main.o: .\STD_lib\STM32F4xx_DSP_StdPeriph_Lib_V1.9.0\Libraries\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_fsmc.h
 .\objects\main.o: delay.h
+.\objects\main.o: pinmap.h
+.\objects\main.o: bsp.h
 .\objects\main.o: motor.h
 .\objects\main.o: motor2.h
 .\objects\main.o: encoder.h
 .\objects\main.o: encoder2.h
 .\objects\main.o: hcsr04.h
-.\objects\main.o: pinmap.h
+.\objects\main.o: data_logger.h
+.\objects\main.o: control_config.h
+.\objects\main.o: fuzzy_pi.h
 .\objects\main.o: pid1.h
 .\objects\main.o: pid2.h
