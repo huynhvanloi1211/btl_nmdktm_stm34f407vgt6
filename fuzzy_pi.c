@@ -7,6 +7,18 @@ static float clamp(float x, float lo, float hi)
     return (x < lo) ? lo : ((x > hi) ? hi : x);
 }
 
+/* Thay cho ham C99 fmaxf/fabsf: Keil dang build C90, ham C99 bi khai bao
+ * ngam (tra ve int, tham so double) va cho ket qua sai. */
+static float abs_f(float x)
+{
+    return (x < 0.0f) ? -x : x;
+}
+
+static float max_f(float a, float b)
+{
+    return (a > b) ? a : b;
+}
+
 static int is_finite_f(float x)
 {
     return ((x == x) && ((x - x) == 0.0f)) ? 1 : 0;
@@ -69,6 +81,11 @@ void FuzzyPI_Reset(FuzzyPI *s)
 float FuzzyPI_Infer(float E, float DE)
 {
     static const float c[5] = {-1.0f, -0.5f, 0.0f, 0.5f, 1.0f};
+    static const float du[7] = {-1.0f, -2.0f/3.0f, -1.0f/3.0f, 0.0f, 1.0f/3.0f, 2.0f/3.0f, 1.0f};
+    static const unsigned char rule[5][5] = {
+        {0,0,1,2,3}, {0,1,2,3,4}, {1,2,3,4,5},
+        {2,3,4,5,6}, {3,4,5,6,6}
+    };
     float mu_e[5];
     float num = 0.0f;
     float den = 0.0f;
@@ -85,9 +102,9 @@ float FuzzyPI_Infer(float E, float DE)
             continue;
         }
         for (j = 0; j < 5; j++) {
-            float b = fmaxf(0.0f, 1.0f - 2.0f * fabsf(DE - c[j]));
+            float b = max_f(0.0f, 1.0f - 2.0f * abs_f(DE - c[j]));
             float w = mu_e[i] * b;
-            num += w * clamp(c[i] + c[j], -1.0f, 1.0f);
+            num += w * du[rule[i][j]];
             den += w;
         }
     }
@@ -116,11 +133,13 @@ bool FuzzyPI_Step(FuzzyPI *s, float d_m, float *v_ref)
     DE_norm = FUZZY_KDE * de;
     u = FuzzyPI_Infer(E_norm, DE_norm);
 
-    /* Khi da nam trong vung phang hinh thang ZE va doi tuong dung yen,
-     * dua van toc dat ve 0 de xe dung han, khong troi qua diem 0.4 m */
-    if ((fabsf(E_norm) <= FUZZY_E_ZE_FLAT) && (fabsf(DE_norm) <= 0.25f)) {
+    /* Optional legacy hold: disabled by default to preserve moving tracking. */
+#if FUZZY_LEGACY_HOLD_ENABLE
+    if ((abs_f(E_norm) <= FUZZY_E_ZE_FLAT) && (abs_f(DE_norm) <= FUZZY_HOLD_DE)) {
         s->v_ref = 0.0f;
-    } else {
+    } else
+#endif
+    {
         s->v_ref = clamp(s->v_ref + FUZZY_KU * u, V_MIN, V_MAX);
     }
 
